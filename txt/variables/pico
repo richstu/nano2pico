@@ -281,6 +281,7 @@ vector<bool>  mu_sig
 vector<int>   mu_charge
 vector<int>   mu_pflavor
 vector<int>   mu_fsrphotonid
+vector<int>   mu_nanoidx
 vector<float> mu_pt_raw
 
 int nel
@@ -312,6 +313,7 @@ vector<int>   el_charge
 vector<int>   el_pflavor
 vector<bool>  el_ecal
 vector<int>   el_fsrphotonidx
+vector<int>   el_nanoidx
 
 ##################   Di-Leptons   ################
 int nll

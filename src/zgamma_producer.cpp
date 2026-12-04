@@ -124,8 +124,10 @@ ZGammaVarProducer::RefitResults ZGammaVarProducer::PerformKinematicRefit(
   int idx_l2 = pico.out_ll_i2()[ll_variation];
   float l1_pt = pico.out_ll_l1_pt()[ll_variation];
   float l2_pt = pico.out_ll_l2_pt()[ll_variation];
-  int flavor = pico.out_ll_lepid()[0];
-  if(pico.out_ll_lepid()[0] == 13){
+  int flavor = pico.out_ll_lepid()[ll_variation];
+  if(flavor == 13){
+    int idx_nano_l1 = pico.out_mu_nanoidx()[idx_l1];
+    int idx_nano_l2 = pico.out_mu_nanoidx()[idx_l2];
     int idx_fsr1, idx_fsr2;
 
     l1.SetPtEtaPhiM(l1_pt, pico.out_mu_eta()[idx_l1],
@@ -141,11 +143,11 @@ ZGammaVarProducer::RefitResults ZGammaVarProducer::PerformKinematicRefit(
     //Loops through FSRphotons to find which leptons are associated with to be used for constrained fit
     idx_fsr1 = -1; idx_fsr2 = -1;
     for(size_t idx_fsr = 0; idx_fsr < static_cast<unsigned int>(pico.out_nfsrphoton()); idx_fsr++){
-      if(pico.out_fsrphoton_muonidx()[idx_fsr]==idx_l1){
+      if(pico.out_fsrphoton_muonidx()[idx_fsr]==idx_nano_l1){//need to reorder this fsrphoton_muonidx or use nanoidx
         if(idx_fsr1 != -1 && (pico.out_fsrphoton_droveret2()[idx_fsr1] <  pico.out_fsrphoton_droveret2()[idx_fsr])){ continue;}
         idx_fsr1 = idx_fsr; continue;
       }
-      if(pico.out_fsrphoton_muonidx()[idx_fsr]==idx_l2){
+      if(pico.out_fsrphoton_muonidx()[idx_fsr]==idx_nano_l2){
         if(idx_fsr2 != -1 && (pico.out_fsrphoton_droveret2()[idx_fsr2] <  pico.out_fsrphoton_droveret2()[idx_fsr])){ continue;}
         idx_fsr2 = idx_fsr; continue;
       }

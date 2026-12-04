@@ -232,6 +232,7 @@ vector<int> MuonProducer::WriteMuons(nano_tree &nano, pico_tree &pico, vector<in
     float eta = nano.Muon_eta()[imu];
     bool isSignal = false;
     bool isSignal_nopt = false;
+    pico.out_mu_nanoidx().push_back(imu);
     if(isZgamma) { // For Zgamma productions
       if (pt <= PicoMuonPtCut) continue;
       if (fabs(eta) > MuonEtaCut) continue;
