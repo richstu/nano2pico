@@ -404,8 +404,9 @@ void JetMetProducer::PropagateJERC(nano_tree &nano, pico_tree &pico,
         float sjer_up = 1.0f;
         float sjer_dn = 1.0f;
         sjer_nom = map_jersf_->evaluate({jet_type_eta[ijet],jet_l1l2l3_pt});
-        sjer_up += map_jerunc_->evaluate({jet_type_eta[ijet],jet_l1l2l3_pt});
-        sjer_dn -= map_jerunc_->evaluate({jet_type_eta[ijet],jet_l1l2l3_pt});
+        sjer_unc = map_jerunc_->evaluate({jet_type_eta[ijet],jet_l1l2l3_pt});
+        sjer_up  = sjer_nom + sjer_unc;
+        sjer_dn  = sjer_nom - sjer_unc;
 
         bool found_genjet = false;
         float mindr = 999.0f;

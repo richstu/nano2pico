@@ -724,13 +724,15 @@ void ZGammaVarProducer::WriteZGammaVars(pico_tree &pico, bool is_signal){
   //Bit 0: ggF, bit 1: VBF, bit 2: ttH leptonic, bit 3: VH 3l, bit 4: ttH hadronic, bit 5: ZH ptmiss, bit 6: untagged, bit 7: category specific baseline selection
   //ggF
   float vetomet = pico.out_met();
+  int   nbjet   = pico.out_nbdfm();
+  if(year=="2024" || year == "2025" || year == "2026") nbjet = pico.out_nbuptm();
   if(pico.out_ishemvetoevt() || pico.out_ismapvetoevt()) vetomet = 0;
 
   if(pico.out_nlep()==2 && pico.out_njet()<=1 && vetomet<90.f){ categoryBit += 0b10000000; } 
-  if(pico.out_nlep()==2 && pico.out_njet()>=2 && pico.out_nbdfm()==0){ categoryBit += 0b01000000; } //VBF
+  if(pico.out_nlep()==2 && pico.out_njet()>=2 && nbjet==0){ categoryBit += 0b01000000; } //VBF
   
   //ttH leptonic
-  if((pico.out_nlep()==3 && pico.out_njet()>=3 && pico.out_nbdfm()>=1) || (pico.out_nlep()>=4 && pico.out_nbdfm() >= 1)){
+  if((pico.out_nlep()==3 && pico.out_njet()>=3 && nbjet>=1) || (pico.out_nlep()>=4 && nbjet >= 1)){
     categoryBit+=0b00100000; 
  
     bool pass_miniso = check_miniso(pico,0.1);
@@ -739,7 +741,7 @@ void ZGammaVarProducer::WriteZGammaVars(pico_tree &pico, bool is_signal){
   }
 
   //VH 3l
-  if(pico.out_nlep()>=3 && pico.out_nbdfm()==0){
+  if(pico.out_nlep()>=3 && nbjet==0){
     categoryBit += 0b00010000;
 
     //Category selections
@@ -749,7 +751,7 @@ void ZGammaVarProducer::WriteZGammaVars(pico_tree &pico, bool is_signal){
   }
 
   //ttH hadronic
-  if(pico.out_nlep()==2 && pico.out_njet()>=5 && pico.out_nbdfm()>=1){ 
+  if(pico.out_nlep()==2 && pico.out_njet()>=5 && nbjet>=1){ 
     categoryBit += 0b00001000;
 
     //Category selections
