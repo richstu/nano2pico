@@ -511,7 +511,7 @@ int main(int argc, char *argv[]){
           photon_el_pico_idx, isSignal);
     event_tools.WriteStitch(nano, pico);
     tk_producer.WriteIsoTracks(nano, pico, sig_el_nano_idx, sig_mu_nano_idx, isFastsim, is_preUL);
-    if(isZgamma) dilep_producer.WriteDileptons(pico, isSignal);
+    dilep_producer.WriteDileptons(pico, isSignal);
 
     if (debug) cout<<"INFO:: Writing gen particles"<<endl;
 
@@ -536,10 +536,10 @@ int main(int argc, char *argv[]){
       float MET_pt, MET_phi;
       getMETWithJEC(nano, year, isFastsim, MET_pt, MET_phi, is_preUL);
       if (sig_el_nano_idx.size()>0) {
-        pico.out_mt() = GetMT(MET_pt, MET_phi, 
+        pico.out_mt() = GetMT(pico.out_met(), pico.out_met_phi(), 
           nano.Electron_pt()[sig_el_nano_idx[0]], nano.Electron_phi()[sig_el_nano_idx[0]]);
       } else {
-        pico.out_mt() = GetMT(MET_pt, MET_phi, 
+        pico.out_mt() = GetMT(pico.out_met(), pico.out_met_phi(), 
           nano.Muon_pt()[sig_mu_nano_idx[0]], nano.Muon_phi()[sig_mu_nano_idx[0]]);
       }
     } 
