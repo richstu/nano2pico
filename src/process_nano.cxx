@@ -589,11 +589,11 @@ int main(int argc, char *argv[]){
                                 nanoaod_version);
       hig_producer.WriteHigVars(pico, true, isSignal, sys_higvars, 
                                 nanoaod_version);
-      if (is_v9 && !pico.out_hig_df_cand_am().empty()) {
+      if (nanoaod_version < 9.1f && nanoaod_version > 8.9f && !pico.out_hig_df_cand_am().empty()) {
         pico.out_hig_am()    = pico.out_hig_df_cand_am()[0];
         pico.out_hig_dm()    = pico.out_hig_df_cand_dm()[0];
         pico.out_hig_drmax() = pico.out_hig_df_cand_drmax()[0];
-      } else if (!is_v9 && !pico.out_hig_cand_am().empty()) {
+      } else if (nanoaod_version > 9.1f && !pico.out_hig_cand_am().empty()) {
         pico.out_hig_am()    = pico.out_hig_cand_am()[0];
         pico.out_hig_dm()    = pico.out_hig_cand_dm()[0];
         pico.out_hig_drmax() = pico.out_hig_cand_drmax()[0];
