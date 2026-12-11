@@ -1196,26 +1196,26 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
     }
     if (!isData && (nanoaod_version+0.01)>9 && isgood_nopt) {
       float btag_score = -1.f;
-      const std::vector<float>* btag_wpts = nullptr; // Assuming btag_*_wpts are std::vector<float> or std::array<float, 3>
+      const std::vector<float>* btag_wpt = nullptr; // Assuming btag_*_wpts are std::vector<float> or std::array<float, 3>
 
       if (nanoaod_version >= 14.9f) { // NanoAODv15+ (e.g., UParTAK4B)
         btag_score = nano.Jet_btagUParTAK4B()[ijet];
-        btag_wpts  = &btag_upt_wpts;
+        btag_wpt  = &btag_upt_wpts;
       } else if (nanoaod_version >= 11.9f) { // NanoAODv12/v13 (e.g., PNetB or RobustParTAK4B)
         btag_score = nano.Jet_btagPNetB()[ijet];
-        btag_wpts  = &btag_pnet_wpts;
+        btag_wpt  = &btag_wpts;
       } else { // NanoAODv9 / v9.2 / v9.5 (DeepJet)
         btag_score = nano.Jet_btagDeepFlavB()[ijet];
-        btag_wpts  = &btag_df_wpts;
+        btag_wpt  = &btag_df_wpts;
       }
-      if (btag_wpts == nullptr) { cout << "B-tagger not matched successfully for JEC calculations" << endl; }
+      if (btag_wpt == nullptr) { cout << "B-tagger not matched successfully for JEC calculations" << endl; }
       const float sys_scales[4] = {jer_up_factor[ijet], jer_dn_factor[ijet], jes_up_factor[ijet], jes_dn_factor[ijet]};
       for (int isys = 0; isys < 4; ++isys) {
         if ((Jet_pt[ijet] * sys_scales[isys]) > min_jet_pt) {
           pico.out_sys_njet()[isys]++;
-          if (btag_score > (*btag_wpts)[0]) pico.out_sys_nbl()[isys]++;
-          if (btag_score > (*btag_wpts)[1]) pico.out_sys_nbm()[isys]++;
-          if (btag_score > (*btag_wpts)[2]) pico.out_sys_nbt()[isys]++;
+          if (btag_score > (*btag_wpt)[0]) pico.out_sys_nbl()[isys]++;
+          if (btag_score > (*btag_wpt)[1]) pico.out_sys_nbm()[isys]++;
+          if (btag_score > (*btag_wpt)[2]) pico.out_sys_nbt()[isys]++;
           TLorentzVector lv;
           lv.SetPtEtaPhiM(Jet_pt[ijet] * sys_scales[isys], nano.Jet_eta()[ijet],
                           nano.Jet_phi()[ijet], Jet_mass[ijet] * sys_scales[isys]);
@@ -1429,14 +1429,14 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
   }
 
   if (isSignal) {
-    const vector<bool>* sys_good[4] = {&pico.out_sys_jet_isgood_jerup(), &pico.out_sys_jet_isgood_jerdn(), &pico.out_sys_jet_isgood_jesup(), &pico.out_sys_jet_isgood_jesdn()};
+    const vector<float>* sys_good[4] = {&pico.out_sys_jet_isgood_jerup(), &pico.out_sys_jet_isgood_jerdn(), &pico.out_sys_jet_isgood_jesup(), &pico.out_sys_jet_isgood_jesdn()};
     const vector<float>* sys_pt[4] = {&pico.out_sys_jet_pt_jerup(), &pico.out_sys_jet_pt_jerdn(), &pico.out_sys_jet_pt_jesup(), &pico.out_sys_jet_pt_jesdn()};
     const vector<float>* sys_dphi[4] = {&pico.out_sys_jet_met_dphi_jerup(), &pico.out_sys_jet_met_dphi_jerdn(), &pico.out_sys_jet_met_dphi_jesup(), &pico.out_sys_jet_met_dphi_jesdn()};
     for (unsigned ijec = 0; ijec < 4; ++ijec) {
       pico.out_sys_low_dphi_met()[ijec] = false;
       vector<pair<float, float>> good_jets;
       for (unsigned ijet = 0; ijet < sys_pt[ijec]->size(); ++ijet) {
-        if (!(*sys_good[ijec])[ijet]) continue;
+        if ((*sys_good[ijec])[ijet] < 0.5f) continue;
         good_jets.push_back({(*sys_pt[ijec])[ijet], (*sys_dphi[ijec])[ijet]});
       }
       std::sort(good_jets.begin(), good_jets.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
