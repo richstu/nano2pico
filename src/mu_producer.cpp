@@ -227,6 +227,8 @@ vector<int> MuonProducer::WriteMuons(nano_tree &nano, pico_tree &pico, vector<in
     pico.out_mu_id().push_back(nano.Muon_looseId()[imu]);
     pico.out_mu_sig().push_back(isSignal);
     pico.out_mu_charge().push_back(nano.Muon_charge()[imu]);
+    pico.out_mu_mediumid().push_back(nano.Muon_mediumId()[imu]);
+    pico.out_mu_tightid().push_back(nano.Muon_tightId()[imu]);
     if (!isData && is_signal_sample) {
       pico.out_mu_pflavor().push_back(nano.Muon_genPartFlav()[imu]);
       pico.out_sys_mu_pt_scaleup().push_back(muon_pt_scaleup[imu]);
