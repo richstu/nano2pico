@@ -326,7 +326,7 @@ vector<int> ElectronProducer::WriteElectrons(nano_tree &nano, pico_tree &pico, v
       bool isBarrel = fabs(eta) <= 1.479f;
       if ((isBarrel && fabs(dz)>0.10f) || (!isBarrel && fabs(dz)>0.20f)) continue;
       if ((isBarrel && fabs(dxy)>0.05f) || (!isBarrel && fabs(dxy)>0.10f)) continue; 
-      isSignal = IsSignal(nano, iel, isZgamma);
+      isSignal = IsSignal(nano, iel, isZgamma, scaleres_corr[iel]);
       id = idElectron_noIso(bitmap,3);
     }
     pico.out_el_pt().push_back(pt);
