@@ -40,15 +40,17 @@ void HigVarProducer::WriteHigVars(pico_tree &pico, bool doDeepFlav, bool isSigna
     }
   }
 
-  if (ordered_by_pt.size()>=1) {
-    // ideally this should be in jetmet_producer.cpp but it will be moved once I understand what is going on in there
-    sort(ordered_by_pt.begin(), ordered_by_pt.end(), //* new addition
-          [](const pair<int, float> &a, const pair<int, float> &b) -> bool {
-            return a.second > b.second;
-          }); 
-    for (unsigned ijet(0); ijet<pico.out_jet_pt().size(); ijet++){
-      pico.out_jet_ordered_pt_indices().push_back(ordered_by_pt[ijet].first);
-    }    
+  if (!doDeepFlav){ // avoid duplicating entries in jet_ordered_pt_indices, since WriteHigVars is called twice
+    if (ordered_by_pt.size()>=1) {
+      // ideally this should be in jetmet_producer.cpp but it will be moved once I understand what is going on in there
+      sort(ordered_by_pt.begin(), ordered_by_pt.end(), //* new addition
+            [](const pair<int, float> &a, const pair<int, float> &b) -> bool {
+              return a.second > b.second;
+            }); 
+      for (unsigned ijet(0); ijet<pico.out_jet_pt().size(); ijet++){
+        pico.out_jet_ordered_pt_indices().push_back(ordered_by_pt[ijet].first);
+      }    
+    }
   }
 
   // enough jets to make two higgses?
@@ -127,8 +129,9 @@ void HigVarProducer::WriteHigVars(pico_tree &pico, bool doDeepFlav, bool isSigna
 
   } //if at least 4 good jets
 
+
   //make systematic variations. for now leave NanoAODv12 and NanoAODv9 (No JEC corrections for fastsim v9 signal -- Higgsino)
-  if (isSignal && !doDeepFlav && (nanoaod_version+0.01)<8) {
+  if (isSignal && ((!doDeepFlav && (nanoaod_version + 0.01) > 11.9) || (doDeepFlav && fabs(nanoaod_version - 9.0f) < 0.1f))) {
     pico.out_sys_hig_cand_dm().resize(4, -999.0);
     pico.out_sys_hig_cand_am().resize(4, -999.0);
     pico.out_sys_hig_cand_drmax().resize(4, -999.0);
