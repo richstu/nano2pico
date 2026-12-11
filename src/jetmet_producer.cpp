@@ -862,6 +862,7 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
   pico.out_nbl() = 0; pico.out_nbm() = 0; pico.out_nbt() = 0; 
   pico.out_nbdfl() = 0; pico.out_nbdfm() = 0; pico.out_nbdft() = 0;
   pico.out_nbuptl() = 0; pico.out_nbuptm() = 0; pico.out_nbuptt() = 0; 
+  pico.out_numbl() = 0; pico.out_numbm() = 0; pico.out_numbt() = 0;
   pico.out_ngenjet() = 0;
   pico.out_ismapvetoevt() = false;
   pico.out_ishemvetoevt() = false;
@@ -933,6 +934,9 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
     pico.out_sys_nbl().resize(4,0);
     pico.out_sys_nbm().resize(4,0);
     pico.out_sys_nbt().resize(4,0);
+    sys_higvars.resize(4, HiggsConstructionVariables());
+    sys_jet_met_dphi.resize(4,vector<float>({}));
+    pico.out_sys_low_dphi_met().resize(4,false);
   }
 
   //calculate jet quality variables first to order pico list
@@ -1056,7 +1060,7 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
     }
     else {
       // S1: Run 2 UL maps evaluated too (flag only: event flag + jet_isvetomap, jet_isgood unchanged)
-      if ((year>=2022 || year<=2018) && nano.Jet_pt()[ijet]>15.0f && jet_abseta<5.191f && jet_pass_jetidTightLepVeto.back() && (nano.Jet_chEmEF()[ijet]+nano.Jet_neEmEF()[ijet])<0.9) {
+      if (nano.Jet_pt()[ijet]>15.0f && jet_abseta<5.191f && jet_pass_jetidTightLepVeto.back() && (nano.Jet_chEmEF()[ijet]+nano.Jet_neEmEF()[ijet])<0.9) {
         if (nano.Jet_phi()[ijet] > 3.1415926f || nano.Jet_phi()[ijet] < -3.1415926f) {veto = 0.0;}
         else {veto = map_jetveto_->evaluate({"jetvetomap", nano.Jet_eta()[ijet], nano.Jet_phi()[ijet]});}
       }
@@ -1101,7 +1105,7 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
                                     <<" m = "<<setw(10)<<Jet_mass[ijet]
                                     <<endl;
     bool isgood_nopt = jet_isgood_min[ijet] && !jet_invetomap[ijet] 
-                       && !jet_inhemveto[ijet];
+                       && !jet_inhemveto[ijet] && jet_pass_PUjetid[ijet];
     //sys_jetvar convention: [0] JER up, [1] JER down, [2] JEC up, [3] JEC down
     //for now, only save sys_ variables
     //old code for preUL Nanos; see GetJetUncertainties for newer Nano versions
@@ -1191,43 +1195,37 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
       }
     }
     if (!isData && (nanoaod_version+0.01)>9 && isgood_nopt) {
-      if ((Jet_pt[ijet]*jer_up_factor[ijet]) > min_jet_pt) {
-        pico.out_sys_njet()[0]++;
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[0]) 
-          pico.out_sys_nbl()[0]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[1]) 
-          pico.out_sys_nbm()[0]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[2]) 
-          pico.out_sys_nbt()[0]++; 
+      float btag_score = -1.f;
+      const std::vector<float>* btag_wpts = nullptr; // Assuming btag_*_wpts are std::vector<float> or std::array<float, 3>
+
+      if (nanoaod_version >= 14.9f) { // NanoAODv15+ (e.g., UParTAK4B)
+        btag_score = nano.Jet_btagUParTAK4B()[ijet];
+        btag_wpts  = &btag_upt_wpts;
+      } else if (nanoaod_version >= 11.9f) { // NanoAODv12/v13 (e.g., PNetB or RobustParTAK4B)
+        btag_score = nano.Jet_btagPNetB()[ijet];
+        btag_wpts  = &btag_pnet_wpts;
+      } else { // NanoAODv9 / v9.2 / v9.5 (DeepJet)
+        btag_score = nano.Jet_btagDeepFlavB()[ijet];
+        btag_wpts  = &btag_df_wpts;
       }
-      if ((Jet_pt[ijet]*jer_dn_factor[ijet]) > min_jet_pt) {
-        pico.out_sys_njet()[1]++;
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[0]) 
-          pico.out_sys_nbl()[1]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[1]) 
-          pico.out_sys_nbm()[1]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[2]) 
-          pico.out_sys_nbt()[1]++; 
-      }
-      if ((Jet_pt[ijet]*jes_up_factor[ijet]) > min_jet_pt) {
-        pico.out_sys_njet()[2]++;
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[0]) 
-          pico.out_sys_nbl()[2]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[1]) 
-          pico.out_sys_nbm()[2]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[2]) 
-          pico.out_sys_nbt()[2]++; 
-      }
-      if ((Jet_pt[ijet]*jes_dn_factor[ijet]) > min_jet_pt) {
-        pico.out_sys_njet()[3]++;
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[0]) 
-          pico.out_sys_nbl()[3]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[1]) 
-          pico.out_sys_nbm()[3]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[2]) 
-          pico.out_sys_nbt()[3]++; 
-      }
+      if (btag_wpts == nullptr) { cout << "B-tagger not matched successfully for JEC calculations" << endl; }
+      const float sys_scales[4] = {jer_up_factor[ijet], jer_dn_factor[ijet], jes_up_factor[ijet], jes_dn_factor[ijet]};
+      for (int isys = 0; isys < 4; ++isys) {
+        if ((Jet_pt[ijet] * sys_scales[isys]) > min_jet_pt) {
+          pico.out_sys_njet()[isys]++;
+          if (btag_score > (*btag_wpts)[0]) pico.out_sys_nbl()[isys]++;
+          if (btag_score > (*btag_wpts)[1]) pico.out_sys_nbm()[isys]++;
+          if (btag_score > (*btag_wpts)[2]) pico.out_sys_nbt()[isys]++;
+          TLorentzVector lv;
+          lv.SetPtEtaPhiM(Jet_pt[ijet] * sys_scales[isys], nano.Jet_eta()[ijet],
+                          nano.Jet_phi()[ijet], Jet_mass[ijet] * sys_scales[isys]);
+          sys_higvars[isys].jet_lv.push_back(lv);
+          sys_higvars[isys].jet_deepcsv.push_back(btag_score);
+          sys_jet_met_dphi[isys].push_back(DeltaPhi(nano.Jet_phi()[ijet], pico.out_sys_met_phi()[isys]));
+        }
+     }
     }
+
     switch(year) {
       case 2016:
       case 2017:
@@ -1285,6 +1283,10 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
               && (Jet_pt[ijet]*jer_up_factor[ijet] > min_jet_pt));
           pico.out_sys_jet_isgood_jerdn().push_back(isgood_nopt
               && (Jet_pt[ijet]*jer_dn_factor[ijet] > min_jet_pt));
+          pico.out_sys_jet_met_dphi_jerup().push_back(DeltaPhi(nano.Jet_phi()[ijet], pico.out_sys_met_phi()[0]));
+          pico.out_sys_jet_met_dphi_jerdn().push_back(DeltaPhi(nano.Jet_phi()[ijet], pico.out_sys_met_phi()[1]));
+          pico.out_sys_jet_met_dphi_jesup().push_back(DeltaPhi(nano.Jet_phi()[ijet], pico.out_sys_met_phi()[2]));
+          pico.out_sys_jet_met_dphi_jesdn().push_back(DeltaPhi(nano.Jet_phi()[ijet], pico.out_sys_met_phi()[3]));
         }
         break;
       case 2022:
@@ -1352,6 +1354,10 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
               && (Jet_pt[ijet]*jer_up_factor[ijet] > min_jet_pt));
           pico.out_sys_jet_isgood_jerdn().push_back(isgood_nopt
               && (Jet_pt[ijet]*jer_dn_factor[ijet] > min_jet_pt));
+          pico.out_sys_jet_met_dphi_jerup().push_back(DeltaPhi(nano.Jet_phi()[ijet], pico.out_sys_met_phi()[0]));
+          pico.out_sys_jet_met_dphi_jerdn().push_back(DeltaPhi(nano.Jet_phi()[ijet], pico.out_sys_met_phi()[1]));
+          pico.out_sys_jet_met_dphi_jesup().push_back(DeltaPhi(nano.Jet_phi()[ijet], pico.out_sys_met_phi()[2]));
+          pico.out_sys_jet_met_dphi_jesdn().push_back(DeltaPhi(nano.Jet_phi()[ijet], pico.out_sys_met_phi()[3]));
         }
         break;
       default:
@@ -1394,34 +1400,53 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
       } 
     }
   } // end jet loop
+
+  pico.out_numbl() = (nanoaod_version == 9) ? pico.out_nbdfl() : (nanoaod_version == 12) ? pico.out_nbl() : pico.out_nbuptl();
+  pico.out_numbm() = (nanoaod_version == 9) ? pico.out_nbdfm() : (nanoaod_version == 12) ? pico.out_nbm() : pico.out_nbuptm();
+  pico.out_numbt() = (nanoaod_version == 9) ? pico.out_nbdft() : (nanoaod_version == 12) ? pico.out_nbt() : pico.out_nbuptt();
+
   pico.out_low_dphi_mht_e5() = false;
   pico.out_low_dphi_met_e5() = false;
-  for (unsigned ijet(0); ijet<pico.out_jet_mht_dphi().size(); ijet++){
-    float cut_ = ijet<=1 ? 0.5 : 0.3;
+  for (unsigned ijet(0), ijet_e5(0); ijet<pico.out_jet_mht_dphi().size(); ijet++){
+    float cut_ = ijet_e5<=1 ? 0.5 : 0.3;
+    if (pico.out_jet_islep()[ijet] || pico.out_jet_isphoton()[ijet] || !pico.out_jet_pass_jetidFix()[ijet] || pico.out_jet_isvetomap()[ijet] || pico.out_jet_isvetohem()[ijet] || !pico.out_jet_puid_pass()[ijet] || pico.out_jet_isvetoeta()[ijet] || pico.out_jet_pt()[ijet] <= min_jet_pt) continue;
     if (pico.out_jet_mht_dphi()[ijet]<=cut_) pico.out_low_dphi_mht_e5() = true;
     if (pico.out_jet_met_dphi()[ijet]<=cut_) pico.out_low_dphi_met_e5() = true;
-    if (ijet==3) break;
+    if (ijet_e5==3) break;
+    ijet_e5++;
   }
 
   pico.out_low_dphi_mht() = false;
   pico.out_low_dphi_met() = false;
   for (unsigned ijet(0), ijet_e24(0); ijet<pico.out_jet_mht_dphi().size(); ijet++){
     if (fabs(pico.out_jet_eta()[ijet]) > max_jet_eta) continue;
+    if (!pico.out_jet_isgood()[ijet]) continue;
     float cut_ = ijet_e24<=1 ? 0.5 : 0.3;
     if (pico.out_jet_mht_dphi()[ijet]<=cut_) pico.out_low_dphi_mht() = true;
     if (pico.out_jet_met_dphi()[ijet]<=cut_) pico.out_low_dphi_met() = true;
     if (ijet_e24==3) break;
     ijet_e24++;
   }
-  if (isSignal && (nanoaod_version+0.01)<9) {
-    for (unsigned ijec(0); ijec < 4; ijec++) {
-      for (unsigned ijet(0); ijet < sys_jet_met_dphi[ijec].size(); ijet++) {
-        float cut_ = ijet<=1 ? 0.5 : 0.3;
-        if (sys_jet_met_dphi[ijec][ijet] <= cut_) pico.out_sys_low_dphi_met()[ijec] = true;
-        if (ijet==3) break;
+
+  if (isSignal) {
+    const vector<bool>* sys_good[4] = {&pico.out_sys_jet_isgood_jerup(), &pico.out_sys_jet_isgood_jerdn(), &pico.out_sys_jet_isgood_jesup(), &pico.out_sys_jet_isgood_jesdn()};
+    const vector<float>* sys_pt[4] = {&pico.out_sys_jet_pt_jerup(), &pico.out_sys_jet_pt_jerdn(), &pico.out_sys_jet_pt_jesup(), &pico.out_sys_jet_pt_jesdn()};
+    const vector<float>* sys_dphi[4] = {&pico.out_sys_jet_met_dphi_jerup(), &pico.out_sys_jet_met_dphi_jerdn(), &pico.out_sys_jet_met_dphi_jesup(), &pico.out_sys_jet_met_dphi_jesdn()};
+    for (unsigned ijec = 0; ijec < 4; ++ijec) {
+      pico.out_sys_low_dphi_met()[ijec] = false;
+      vector<pair<float, float>> good_jets;
+      for (unsigned ijet = 0; ijet < sys_pt[ijec]->size(); ++ijet) {
+        if (!(*sys_good[ijec])[ijet]) continue;
+        good_jets.push_back({(*sys_pt[ijec])[ijet], (*sys_dphi[ijec])[ijet]});
+      }
+      std::sort(good_jets.begin(), good_jets.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
+      for (unsigned i = 0; i < good_jets.size() && i < 4; ++i) {
+        float cut_ = i <= 1 ? 0.5f : 0.3f;
+        if (good_jets[i].second <= cut_) pico.out_sys_low_dphi_met()[ijec] = true;
       }
     }
   }
+
   // Saving GenJet information
   if (!isData) {
     pico.out_ngenjet() = nano.nGenJet();
