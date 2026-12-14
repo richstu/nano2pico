@@ -155,6 +155,10 @@ int nbdfl
 int nbdfm
 int nbdft
 
+int nbpnl
+int nbpnm
+int nbpnt
+
 int nbuptl
 int nbuptm
 int nbuptt

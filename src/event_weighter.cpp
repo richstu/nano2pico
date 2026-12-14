@@ -730,11 +730,11 @@ void EventWeighter::PhotonSF(pico_tree &pico){
       sf_tot_evdn *= fail_sf_evdn;
     }
   }
-  if (isinf(sf_tot) || isnan(sf_tot)) sf = 1.0;
-  if (isinf(sf_tot_idup) || isnan(sf_tot_idup)) sf = 1.0;
-  if (isinf(sf_tot_iddn) || isnan(sf_tot_iddn)) sf = 1.0;
-  if (isinf(sf_tot_evup) || isnan(sf_tot_evup)) sf = 1.0;
-  if (isinf(sf_tot_evdn) || isnan(sf_tot_evdn)) sf = 1.0;
+  if (isinf(sf_tot) || isnan(sf_tot)) sf_tot = 1.0;
+  if (isinf(sf_tot_idup) || isnan(sf_tot_idup)) sf_tot_idup = 1.0;
+  if (isinf(sf_tot_iddn) || isnan(sf_tot_iddn)) sf_tot_iddn = 1.0;
+  if (isinf(sf_tot_evup) || isnan(sf_tot_evup)) sf_tot_evup = 1.0;
+  if (isinf(sf_tot_evdn) || isnan(sf_tot_evdn)) sf_tot_evdn = 1.0;
   pico.out_w_photon() = sf_tot;
   if (is_signal_) {
     pico.out_sys_photon().resize(2,1.); 

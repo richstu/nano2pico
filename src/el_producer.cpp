@@ -301,7 +301,7 @@ vector<int> ElectronProducer::WriteElectrons(nano_tree &nano, pico_tree &pico, v
     bool isSignal = false;
     bool isSignal_nopt = false;
     bool id = false;
-    pico.out_el_nanoidx().pushback(iel);
+    pico.out_el_nanoidx().push_back(iel);
     if(isZgamma) { // For Zgamma productions
       if (fabs(etasc) > ElectronEtaCut) continue;
       if (fabs(dz) > dzCut)  continue;

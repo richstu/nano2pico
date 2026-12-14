@@ -726,8 +726,7 @@ void ZGammaVarProducer::WriteZGammaVars(pico_tree &pico, bool is_signal){
   //Bit 0: ggF, bit 1: VBF, bit 2: ttH leptonic, bit 3: VH 3l, bit 4: ttH hadronic, bit 5: ZH ptmiss, bit 6: untagged, bit 7: category specific baseline selection
   //ggF
   float vetomet = pico.out_met();
-  int   nbjet   = pico.out_nbdfm();
-  if(year=="2024" || year == "2025" || year == "2026") nbjet = pico.out_nbuptm();
+  int   nbjet   = pico.out_nbm();
   if(pico.out_ishemvetoevt() || pico.out_ismapvetoevt()) vetomet = 0;
 
   if(pico.out_nlep()==2 && pico.out_njet()<=1 && vetomet<90.f){ categoryBit += 0b10000000; } 
