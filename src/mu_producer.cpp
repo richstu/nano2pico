@@ -135,7 +135,6 @@ vector<int> MuonProducer::WriteMuons(nano_tree &nano, pico_tree &pico, vector<in
         continue;
       }
       
-      muon_err_corr.push_back(nano.Muon_ptErr()[imu]);
       float scale_sf = rc.kScaleDT(charge,pt,eta,phi);
       if (isData) {
         muon_pt_corr.push_back(pt*scale_sf);

@@ -418,8 +418,8 @@ void EventWeighter::ElectronSF(pico_tree &pico){
       }
       else {
         if (post_bpix_ && in_bpix_region) {
-          sf = map_electron_hole_id_pass_->evaluate({reco_pt,reco_eta});
-          unc = -1.0*map_electron_hole_id_pass_unc_->evaluate({reco_pt,
+          sf = map_electron_hole_id_fail_->evaluate({reco_pt,reco_eta});
+          unc = -1.0*map_electron_hole_id_fail_unc_->evaluate({reco_pt,
                                                                reco_eta});
           //sf_reco = map_electron_reco_fail_->evaluate({reco_pt,reco_eta});
           //unc_reco = -1.0*map_electron_reco_fail_unc_->evaluate({reco_pt,reco_eta});
@@ -709,11 +709,11 @@ void EventWeighter::PhotonSF(pico_tree &pico){
     float fail_sf_evup = 1.0;
     float fail_sf_evdn = 1.0;
     if (mc_eff < 1.0) {
-      fail_sf = (1.0-pass_sf*mc_eff)/(1.0-mc_eff);
-      fail_sf_idup = (1.0-pass_sf_idup*mc_eff)/(1.0-mc_eff);
-      fail_sf_iddn = (1.0-pass_sf_iddn*mc_eff)/(1.0-mc_eff);
-      fail_sf_evup = (1.0-pass_sf_evup*mc_eff)/(1.0-mc_eff);
-      fail_sf_evdn = (1.0-pass_sf_evdn*mc_eff)/(1.0-mc_eff);
+      fail_sf = max(0.0, (1.0-pass_sf*mc_eff)/(1.0-mc_eff));
+      fail_sf_idup = max(0.0, (1.0-pass_sf_idup*mc_eff)/(1.0-mc_eff));
+      fail_sf_iddn = max(0.0, (1.0-pass_sf_iddn*mc_eff)/(1.0-mc_eff));
+      fail_sf_evup = max(0.0, (1.0-pass_sf_evup*mc_eff)/(1.0-mc_eff));
+      fail_sf_evdn = max(0.0, (1.0-pass_sf_evdn*mc_eff)/(1.0-mc_eff));
     }
     if (pico.out_photon_sig().at(iph)) {
       sf_tot *= pass_sf;
@@ -730,6 +730,11 @@ void EventWeighter::PhotonSF(pico_tree &pico){
       sf_tot_evdn *= fail_sf_evdn;
     }
   }
+  if (isinf(sf_tot) || isnan(sf_tot)) sf = 1.0;
+  if (isinf(sf_tot_idup) || isnan(sf_tot_idup)) sf = 1.0;
+  if (isinf(sf_tot_iddn) || isnan(sf_tot_iddn)) sf = 1.0;
+  if (isinf(sf_tot_evup) || isnan(sf_tot_evup)) sf = 1.0;
+  if (isinf(sf_tot_evdn) || isnan(sf_tot_evdn)) sf = 1.0;
   pico.out_w_photon() = sf_tot;
   if (is_signal_) {
     pico.out_sys_photon().resize(2,1.); 
@@ -869,9 +874,14 @@ void EventWeighter::MuonMinisoSF(pico_tree &pico){
     sf = data_eff/simu_eff;
     sf_up = data_eff_up/simu_eff_dn;
     sf_dn = data_eff_dn/simu_eff_up;
+    if (isinf(sf) || isnan(sf)) sf = 1.0;
+    if (isinf(sf_up) || isnan(sf_up)) sf_up = 1.0;
+    if (isinf(sf_dn) || isnan(sf_dn)) sf_dn = 1.0;
     sf_tot *= sf;
     sf_tot_up *= sf_up;
     sf_tot_dn *= sf_dn;
+
+
   }
   pico.out_w_mu() *= sf_tot;
   if (is_signal_) {
