@@ -34,7 +34,7 @@ def get_cuts(skim_name):
   if(skim_name=='llg'): cuts = '(nll >= 1) && nphoton > 0'
 
   # Higgsino loose
-  nb_or_fjet_cut = '(nbt>=2 || nbdft>=2 || Sum$(fjet_pt>300 && fjet_msoftdrop>50)>0)'
+  nb_or_fjet_cut = '(nbt>=2 || nbdft>=2 || nbuptt>=2 || Sum$(fjet_pt>300 && fjet_msoftdrop>50)>0)'
   if(skim_name=='higloose'): cuts = '&&'.join([nb_or_fjet_cut, 'met>150', 'nvlep==0'])
   
   # Higgsino tight
