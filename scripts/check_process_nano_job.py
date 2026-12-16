@@ -59,7 +59,9 @@ jetht_triggers = ['HLT_PFJet500','HLT_PFHT125','HLT_PFHT200','HLT_PFHT300','HLT_
 args = job_argument_string.decode('utf-8').split('--command="')[1].split('"')[0]
 tmp = args.split(' ')
 infile_path = tmp[4]+'/'+tmp[2]
-outfile_path = tmp[6]+'/raw_pico/raw_pico_'+tmp[2]
+year = infile_path.split("/")[7]
+in_nent_string = "event%25<11" if year=="2024" else "event%25>=11&&event%25<22" if year=="2025" else "event%25>=22&&event%25<25" if year=="2026" else ""
+outfile_path = tmp[6]+'/raw_pico/raw_pico_'+tmp[2].replace("RunIII2024", "RunIII"+year)
 
 infile = TChain("Events");
 infile.Add(infile_path);
@@ -86,7 +88,10 @@ if 'data' in infile_path:
     if golden_json.check(infile.run, infile.luminosityBlock):
       in_nent = in_nent + 1
 else:
-  in_nent = infile.GetEntries()
+  if (year == "2024" or year == "2025" or year == "2026"):
+    in_nent = infile.GetEntries(in_nent_string)
+  else:
+    in_nent = infile.GetEntries()
 
 outfile = TChain("tree");
 outfile.Add(outfile_path);
