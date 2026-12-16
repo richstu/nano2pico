@@ -195,6 +195,7 @@ vector<int> MuonProducer::WriteMuons(nano_tree &nano, pico_tree &pico, vector<in
     float eta = nano.Muon_eta()[imu];
     bool isSignal = false;
     bool isSignal_nopt = false;
+    bool isVeto = false;
     if(isZgamma) { // For Zgamma productions
       if (pt <= PicoMuonPtCut) continue;
       if (fabs(eta) > MuonEtaCut) continue;
@@ -213,6 +214,7 @@ vector<int> MuonProducer::WriteMuons(nano_tree &nano, pico_tree &pico, vector<in
       if (pt <= VetoMuonPtCut) continue;
       if (fabs(eta) > MuonEtaCut) continue;
       isSignal = IsSignal(nano, imu, isZgamma, pt);
+      if (fabs(nano.Muon_dz()[imu]) <= 0.5 && fabs(nano.Muon_dxy()[imu]) <= 0.2 && nano.Muon_miniPFRelIso_all()[imu] < 0.2) {isVeto = true;}
     }
     if(!run3) pico.out_mu_pt_raw().push_back(nano.Muon_pt()[imu]);
     else pico.out_mu_pt_raw().push_back(nano.Muon_bsConstrainedPt()[imu]);
@@ -226,6 +228,7 @@ vector<int> MuonProducer::WriteMuons(nano_tree &nano, pico_tree &pico, vector<in
     pico.out_mu_ip3d().push_back(nano.Muon_ip3d()[imu]);
     pico.out_mu_id().push_back(nano.Muon_looseId()[imu]);
     pico.out_mu_sig().push_back(isSignal);
+    pico.out_mu_veto().push_back(isVeto);
     pico.out_mu_charge().push_back(nano.Muon_charge()[imu]);
     pico.out_mu_mediumid().push_back(nano.Muon_mediumId()[imu]);
     pico.out_mu_tightid().push_back(nano.Muon_tightId()[imu]);

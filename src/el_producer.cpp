@@ -306,6 +306,7 @@ vector<int> ElectronProducer::WriteElectrons(nano_tree &nano, pico_tree &pico, v
     float energy_err = energy_err_corr[iel];
     bool isSignal = false;
     bool isSignal_nopt = false;
+    bool isVeto = false;
     bool id = false;
     if(isZgamma) { // For Zgamma productions
       if (fabs(etasc) > ElectronEtaCut) continue;
@@ -328,6 +329,7 @@ vector<int> ElectronProducer::WriteElectrons(nano_tree &nano, pico_tree &pico, v
       if ((isBarrel && fabs(dxy)>0.05f) || (!isBarrel && fabs(dxy)>0.10f)) continue; 
       isSignal = IsSignal(nano, iel, isZgamma, scaleres_corr[iel]);
       id = idElectron_noIso(bitmap,3);
+      if (pt > VetoElectronPtCut && miniiso < 0.1) { isVeto = true; }
     }
     pico.out_el_pt().push_back(pt);
     pico.out_el_pt_raw().push_back(nano.Electron_pt()[iel]);
@@ -342,6 +344,7 @@ vector<int> ElectronProducer::WriteElectrons(nano_tree &nano, pico_tree &pico, v
     pico.out_el_ip3d().push_back(nano.Electron_ip3d()[iel]);
     pico.out_el_id().push_back(id);
     pico.out_el_sig().push_back(isSignal);
+    pico.out_el_veto().push_back(isVeto);
     pico.out_el_ispf().push_back(nano.Electron_isPFcand()[iel]);
     pico.out_el_charge().push_back(nano.Electron_charge()[iel]);
     pico.out_el_wpbitmap().push_back(nano.Electron_vidNestedWPBitmap()[iel]);
