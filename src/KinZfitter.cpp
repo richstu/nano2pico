@@ -396,6 +396,10 @@ void KinZfitter::Setup(std::map<unsigned int, TLorentzVector> selectedLeptons, s
   pTerrsZ1REFIT_.clear();
   pTerrsZ1phREFIT_.clear();
 
+  status_ = -5;
+  covmat_status_ = -5;
+  minnll_ = -5;
+
   //gErrorIgnoreLevel = kWarning;
   //RooMsgService::instance().setStreamStatus(1,false);
   initZs(selectedLeptons, selectedFsrPhotons, errorLeptons);

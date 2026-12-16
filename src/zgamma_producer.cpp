@@ -188,6 +188,10 @@ ZGammaVarProducer::RefitResults ZGammaVarProducer::PerformKinematicRefit(
   kinZfitter->Setup(leptons_map, fsrphotons_map, leptons_pterr_map, flavor, year, alt1, alt2);
   kinZfitter->KinRefitZ1();
   refit_leptons = kinZfitter->GetRefitP4s();
+  status        = kinZfitter->GetStatus();
+  covmatstatus  = kinZfitter->GetCovMatStatus();
+  minnll        = kinZfitter->GetMinNll();
+
   RefitResults result = {refit_leptons[0], refit_leptons[1], status, 
                          covmatstatus, minnll};
   return result;

@@ -455,6 +455,10 @@ void EventTools::WriteDataQualityFilters(nano_tree& nano, pico_tree& pico, vecto
   pico.out_pass_cschalo_tight() = nano.Flag_globalSuperTightHalo2016Filter();
   pico.out_pass_hbhe() = nano.Flag_HBHENoiseFilter();
   pico.out_pass_hbheiso() = nano.Flag_HBHENoiseIsoFilter();
+  if (year > 2022){ //not required for Run 3
+    pico.out_pass_hbhe() = true;
+    pico.out_pass_hbheiso() = true;
+  }
   pico.out_pass_ecaldeadcell() = nano.Flag_EcalDeadCellTriggerPrimitiveFilter();
   pico.out_pass_badpfmu() = nano.Flag_BadPFMuonFilter();
   if (nanoaod_version+0.01 > 9) {
@@ -467,7 +471,7 @@ void EventTools::WriteDataQualityFilters(nano_tree& nano, pico_tree& pico, vecto
   } else {
     if (nanoaod_version+0.01 < 9) {
       pico.out_pass_badcalib() = nano.Flag_ecalBadCalibFilterV2();
-    } else if(year>=2022){
+    } else if(year>=2022 && year< 2024){
       bool ecal_pass = true;
       if(isData && nano.PuppiMET_pt()>100.f && (nano.run()>=362433 && nano.run()<=367144)){
         for(int ijet(0); ijet < nano.nJet(); ijet++) {

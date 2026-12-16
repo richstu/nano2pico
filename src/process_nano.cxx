@@ -594,7 +594,8 @@ int main(int argc, char *argv[]){
     if (!isData) {
       pico.out_w_lumi() = cross_section*nano.genWeight()*sf_splitfactor
                           /mc_metadata.gen_event_sumw;
-      if (isSignal) {
+      if (isSignal && mc_metadata.lhe_scale_sumw.size() != 9) {
+        //formats sometimes vary by mc sample, only using systematics if in primary (9 var) format
         pico.out_sys_murf().resize(MURF_VARIATIONS,1.); 
         for (int imurf = 0; imurf < MURF_VARIATIONS; imurf++) {
           
@@ -646,12 +647,21 @@ int main(int argc, char *argv[]){
 
     bool keep_event = true;
 
-    if (skim_rule=="ll" && pico.out_nll()<1) {
+    bool has_sys_ll = false;
+    bool has_sys_ph = false;
+    has_sys_ll = std::any_of(pico.out_ll_lepid().begin(), pico.out_ll_lepid().end(), [] (int x) {return x>=1;});
+    has_sys_ph = (std::any_of(pico.out_sys_photon_sig_resup().begin(),pico.out_sys_photon_sig_resup().end(), [] (int x) {return x==1;}) ||
+                  std::any_of(pico.out_sys_photon_sig_resdn().begin(),pico.out_sys_photon_sig_resdn().end(), [] (int x) {return x==1;}) ||
+                  std::any_of(pico.out_sys_photon_sig_scaleup().begin(),pico.out_sys_photon_sig_scaleup().end(), [] (int x) {return x==1;}) ||
+                  std::any_of(pico.out_sys_photon_sig_scaledn().begin(),pico.out_sys_photon_sig_scaledn().end(), [] (int x) {return x==1;}));
+    if (skim_rule=="ll" && pico.out_nll()<1 && has_sys_ll == false) {
       keep_event = false;
     }
-    else if (skim_rule=="llg" && (pico.out_nll()<1 || pico.out_nphoton()<1)) {
+    else if (skim_rule=="llg" && ( (pico.out_nll()<1 && has_sys_ll == false) 
+                                  || (pico.out_nphoton()<1 && has_sys_ph == false))) {
       keep_event = false;
     }
+
     if (keep_event) {
       pico.Fill();
       skim_pass_events++;
@@ -659,6 +669,8 @@ int main(int argc, char *argv[]){
     else {
       pico.Clear();
     }
+    //cout<<"after fill"<<endl;
+
 
   } // loop over events
 
