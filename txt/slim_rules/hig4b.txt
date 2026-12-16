@@ -1,0 +1,69 @@
+drop *
+
+keep run
+keep lumiblock
+keep event
+keep type
+keep stitch*
+
+keep npv*
+keep *ht*
+keep met*
+keep mt*
+
+keep hig_*
+keep low_dphi*
+keep njet
+keep nb*
+
+keep ismapvetoevt
+keep ishemvetoevt
+keep isetavetoevt
+
+keep el_*
+keep mu_*
+keep ll_*
+
+keep tk_*
+
+keep jet_*
+drop jet_isphoton
+keep nfjet
+keep fjet*
+keep nsubfjet
+keep subfjet*
+keep genjet_*
+
+keep photon_*
+
+keep nlep
+keep nvlep
+keep nmu
+keep nvmu
+keep nel
+keep nvel
+keep nll
+keep nphoton
+keep lep_*
+keep elel_*
+keep mumu_*
+keep ntk
+
+keep pass*
+
+keep mc_*
+keep nisr
+keep *tru*
+keep mprod
+keep mlsp
+
+keep weight
+keep w_*
+keep eff_*
+
+keep sys_*
+
+keep HLT_*Mu*
+keep HLT_*Ele*
+keep HLT_*MET*
+
