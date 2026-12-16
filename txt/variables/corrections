@@ -10,7 +10,9 @@ double w_photon
 
 # just need to add up 
 double w_el
+double w_elveto
 double w_mu
+double w_muveto
 double w_phshape
 double w_btag
 double w_btag_df
@@ -25,7 +27,9 @@ double w_pu
 double w_nnlo
 
 vector<double> sys_el
+vector<double> sys_elveto
 vector<double> sys_mu
+vector<double> sys_muveto
 vector<double> sys_lep
 vector<double> sys_fs_lep
 vector<double> sys_photon

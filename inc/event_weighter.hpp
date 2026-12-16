@@ -32,11 +32,15 @@ public:
 
   void ElectronSF(pico_tree &pico);
 
+  void ElectronVetoSF(pico_tree &pico);
+
   void ElectronMinisoSF(pico_tree &pico);
 
   void PhotonSF(pico_tree &pico, bool apply_fail_sf = true);
 
   void MuonSF(pico_tree &pico);
+  
+  void MuonVetoSF(pico_tree & pico);
 
   void MuonMinisoSF(pico_tree &pico);
 
@@ -56,10 +60,12 @@ public:
 
 private:
   std::string in_file_electron_;
+  std::string in_file_electron_veto_;
   std::string in_file_photon_;
   std::string in_file_photon_low_;
   std::string in_file_photon_mceff_;
   std::string in_file_muon_;
+  std::string in_file_muon_veto_;
   std::string in_file_pu_;
   std::string in_file_btag_;
   std::string in_file_btag_mceff_;
@@ -74,12 +80,15 @@ private:
   std::string puName_;
   std::string year_;
   std::unique_ptr<correction::CorrectionSet> cs_electron_;
+  std::unique_ptr<correction::CorrectionSet> cs_electron_veto_;
   std::unique_ptr<correction::CorrectionSet> cs_electron_reco_;
   std::unique_ptr<correction::CorrectionSet> cs_electron_bpixhole_;
+  std::unique_ptr<correction::CorrectionSet> cs_electron_veto_bpixhole_;
   std::unique_ptr<correction::CorrectionSet> cs_photon_;
   std::unique_ptr<correction::CorrectionSet> cs_photon_low_;
   std::unique_ptr<correction::CorrectionSet> cs_photon_mceff_;
   std::unique_ptr<correction::CorrectionSet> cs_muon_;
+  std::unique_ptr<correction::CorrectionSet> cs_muon_veto_;
   std::unique_ptr<correction::CorrectionSet> cs_pileup_;
   std::unique_ptr<correction::CorrectionSet> cs_btag_;
   std::unique_ptr<correction::CorrectionSet> cs_btag_mceff_;
@@ -100,21 +109,41 @@ private:
   correction::Correction::Ref map_photon_id_low_pass_;
   correction::Correction::Ref map_photon_id_low_pass_unc_;
   correction::Correction::Ref map_electron_id_pass_;
-  correction::Correction::Ref map_electron_id_pass_unc_;
+  correction::Correction::Ref map_electron_id_pass_up_;
+  correction::Correction::Ref map_electron_id_pass_dn_;
   correction::Correction::Ref map_electron_id_fail_;
-  correction::Correction::Ref map_electron_id_fail_unc_;
+  correction::Correction::Ref map_electron_id_fail_up_;
+  correction::Correction::Ref map_electron_id_fail_dn_;
   correction::Correction::Ref map_electron_hole_id_pass_;
-  correction::Correction::Ref map_electron_hole_id_pass_unc_;
+  correction::Correction::Ref map_electron_hole_id_pass_up_;
+  correction::Correction::Ref map_electron_hole_id_pass_dn_;
   correction::Correction::Ref map_electron_hole_id_fail_;
-  correction::Correction::Ref map_electron_hole_id_fail_unc_;
+  correction::Correction::Ref map_electron_hole_id_fail_up_;
+  correction::Correction::Ref map_electron_hole_id_fail_dn_;
+  correction::Correction::Ref map_electron_veto_hole_id_pass_;
+  correction::Correction::Ref map_electron_veto_hole_id_pass_up_;
+  correction::Correction::Ref map_electron_veto_hole_id_pass_dn_;
+  correction::Correction::Ref map_electron_veto_hole_id_fail_;
+  correction::Correction::Ref map_electron_veto_hole_id_fail_up_;
+  correction::Correction::Ref map_electron_veto_hole_id_fail_dn_;
   correction::Correction::Ref map_electron_reco_pass_;
   correction::Correction::Ref map_electron_reco_pass_unc_;
   correction::Correction::Ref map_electron_reco_fail_;
   correction::Correction::Ref map_electron_reco_fail_unc_;
+  correction::Correction::Ref map_electron_veto_pass_;
+  correction::Correction::Ref map_electron_veto_pass_up_;
+  correction::Correction::Ref map_electron_veto_pass_dn_;
+  correction::Correction::Ref map_electron_veto_fail_;
+  correction::Correction::Ref map_electron_veto_fail_up_;
+  correction::Correction::Ref map_electron_veto_fail_dn_;
   correction::Correction::Ref map_muon_id_pass_;
   correction::Correction::Ref map_muon_id_pass_unc_;
   correction::Correction::Ref map_muon_id_fail_;
   correction::Correction::Ref map_muon_id_fail_unc_;
+  correction::Correction::Ref map_muon_veto_pass_;
+  correction::Correction::Ref map_muon_veto_pass_unc_;
+  correction::Correction::Ref map_muon_veto_fail_;
+  correction::Correction::Ref map_muon_veto_fail_unc_; 
   correction::Correction::Ref map_pileup_;
   correction::Correction::Ref map_btag_;
   correction::Correction::Ref map_udsgtag_;

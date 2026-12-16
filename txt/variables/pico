@@ -329,6 +329,7 @@ vector<bool>  mu_mediumid
 vector<bool>  mu_tightid
 vector<int>   mu_highptid
 vector<bool>  mu_sig
+vector<bool>  mu_veto
 vector<int>   mu_charge
 vector<int>   mu_pflavor
 vector<int>   mu_fsrphotonid
@@ -358,6 +359,7 @@ vector<bool>  el_id80
 vector<bool>  el_id90
 vector<bool>  el_idLoose
 vector<bool>  el_sig
+vector<bool>  el_veto
 vector<bool>  el_ispf
 vector<int>   el_charge
 vector<int>   el_wpbitmap
@@ -527,8 +529,11 @@ int mlsp
 float weight
 float w_lumi
 float w_lep
+float w_lep_veto
 float w_el
+float w_elveto
 float w_mu
+float w_muveto
 float w_fs_lep
 float w_photon
 # S2: alternative to w_photon when the photon pixel-seed veto is applied: prod over selected real photons of ID SF x pixel-veto SF
@@ -719,8 +724,11 @@ bool HLT_Diphoton30_18_R9Id_OR_IsoCaloId_AND_HE_R9Id_Mass90
 
 # +/- variations are index 0 and 1
 vector<float> sys_el
+vector<float> sys_elveto
 vector<float> sys_mu
+vector<float> sys_muveto
 vector<float> sys_lep
+vector<float> sys_lep_veto
 vector<float> sys_fs_lep
 
 vector<float> sys_photon

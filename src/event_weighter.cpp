@@ -44,12 +44,14 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
   string btag_lightname = "deepJet_incl";
   string btag_combname = "deepJet_comb";
   if (year=="2016APV") {
-    in_file_electron_         = "data/zgamma/2016preVFP_UL/hzg_elid_2016APV_scalefactors.json";
+    in_file_electron_         = "data/higgsino/2016APV/signal_electron_mceff_2016APV.json";
     in_file_electron_reco_    = "data/zgamma/2016preVFP_UL/electron_recoSF2016preVFP.json";
+    in_file_electron_veto_    = "data/higgsino/2016APV/veto_electron_mceff_2016APV.json";
     in_file_photon_           = "data/higgsino/2016APV/photon.json";
     in_file_photon_low_       = "data/zgamma/2016preVFP_UL/hzg_phidel_2016APV_scalefactors.json";
-    in_file_photon_mceff_     = "data/zgamma/2016preVFP_UL/photon_wp80mceff_2016APV.json";
-    in_file_muon_             = "data/zgamma/2016postVFP_UL/muid_2016_2016APV.json";
+    in_file_photon_mceff_     = "data/higgsino/2016APV/photon_wp90_mceff_2016APV.json";
+    in_file_muon_             = "data/higgsino/2016APV/signal_muon_mceff_2016APV.json";
+    in_file_muon_veto_        = "data/higgsino/2016APV/veto_muon_mceff_2016APV.json";
     in_file_pu_               = "data/higgsino/2016APV/puWeights.json";
     in_file_btag_             = "data/higgsino/2016APV/btagging.json"; //the higgsino file is corrupt for some reason..
     in_file_btag_mceff_       = "data/higgsino/2016APV/btag_mceff_2016APV.json";
@@ -66,12 +68,14 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
     ph_shape_weighter_        = make_unique<rw_mmp>();
     zgbkg_isr_weighter_       = make_unique<kinr2_weighter>();
   } else if (year=="2016") {
-    in_file_electron_         = "data/zgamma/2016postVFP_UL/hzg_elid_2016_scalefactors.json";
+    in_file_electron_         = "data/higgsino/2016/signal_electron_mceff_2016.json";
     in_file_electron_reco_    = "data/zgamma/2016postVFP_UL/electron_recoSF2016postVFP.json";
+    in_file_electron_veto_    = "data/higgsino/2016/veto_electron_mceff_2016.json";
     in_file_photon_           = "data/higgsino/2016/photon.json";
     in_file_photon_low_       = "data/zgamma/2016postVFP_UL/hzg_phidvalidate_2016_scalefactors.json";
-    in_file_photon_mceff_     = "data/zgamma/2016postVFP_UL/photon_wp80mceff_2016.json";
-    in_file_muon_             = "data/zgamma/2016postVFP_UL/muid_2016_2016APV.json";
+    in_file_photon_mceff_     = "data/higgsino/2016/photon_wp90_mceff_2016.json";
+    in_file_muon_             = "data/higgsino/2016/signal_muon_mceff_2016.json";
+    in_file_muon_veto_        = "data/higgsino/2016/veto_muon_mceff_2016.json";
     in_file_pu_               = "data/higgsino/2016/puWeights.json";
     in_file_btag_             = "data/higgsino/2016/btagging.json";
     in_file_btag_mceff_       = "data/higgsino/2016/btag_mceff_2016.json";
@@ -88,12 +92,14 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
     ph_shape_weighter_        = make_unique<rw_mmp>();
     zgbkg_isr_weighter_       = make_unique<kinr2_weighter>();
   } else if (year=="2017") {
-    in_file_electron_         = "data/zgamma/2017_UL/hzg_elid_2017_scalefactors.json";
+    in_file_electron_         = "data/higgsino/2017/signal_electron_mceff_2017.json";
     in_file_electron_reco_    = "data/zgamma/2017_UL/electron_recoSF2017.json";
+    in_file_electron_veto_    = "data/higgsino/2017/veto_electron_mceff_2017.json";
     in_file_photon_           = "data/higgsino/2017/photon.json";
     in_file_photon_low_       = "data/zgamma/2017_UL/hzg_phidvalidate_2017_scalefactors.json";
-    in_file_photon_mceff_     = "data/zgamma/2017_UL/photon_wp80mceff_2017.json";
-    in_file_muon_             = "data/zgamma/2017_UL/muid_2017.json";
+    in_file_photon_mceff_     = "data/higgsino/2017/photon_wp90_mceff_2017.json";
+    in_file_muon_             = "data/higgsino/2017/signal_muon_mceff_2017.json";
+    in_file_muon_veto_        = "data/higgsino/2017/veto_muon_mceff_2017.json";
     in_file_pu_               = "data/higgsino/2017/puWeights.json";
     in_file_btag_             = "data/higgsino/2017/btagging.json";
     in_file_btag_mceff_       = "data/higgsino/2017/btag_mceff_2017.json";
@@ -110,12 +116,14 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
     ph_shape_weighter_        = make_unique<rw_mmp>();
     zgbkg_isr_weighter_       = make_unique<kinr2_weighter>();
   } else if (year=="2018") {
-    in_file_electron_         = "data/zgamma/2018_UL/hzg_elid_2018_scalefactors.json";
+    in_file_electron_         = "data/higgsino/2018/signal_electron_mceff_2018.json";
     in_file_electron_reco_    = "data/zgamma/2018_UL/electron_recoSF2018.json";
+    in_file_electron_veto_    = "data/higgsino/2018/veto_electron_mceff_2018.json";
     in_file_photon_           = "data/higgsino/2018/photon.json";
     in_file_photon_low_       = "data/zgamma/2018_UL/hzg_phidvalidate_2018_scalefactors.json";
-    in_file_photon_mceff_     = "data/zgamma/2018_UL/photon_wp80mceff_2018.json";
-    in_file_muon_             = "data/zgamma/2018_UL/muid_2018.json";
+    in_file_photon_mceff_     = "data/higgsino/2018/photon_wp90_mceff_2018.json";
+    in_file_muon_             = "data/higgsino/2018/signal_muon_mceff_2018.json";
+    in_file_muon_veto_        = "data/higgsino/2018/veto_muon_mceff_2018.json";
     in_file_pu_               = "data/higgsino/2018/puWeights.json";
     in_file_btag_             = "data/higgsino/2018/btagging.json";
     in_file_btag_mceff_       = "data/higgsino/2018/btag_mceff_2018.json";
@@ -132,12 +140,14 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
     ph_shape_weighter_        = make_unique<rw_mmp>();
     zgbkg_isr_weighter_       = make_unique<kinr2_weighter>();
   } else if (year=="2022"){
-    in_file_electron_         = "data/zgamma/2022/hzg_elid_2022_scalefactors.json";
+    in_file_electron_         = "data/higgsino/2022/signal_electron_mceff_2022.json";
     in_file_electron_reco_    = "data/zgamma/2022/electron_recoSF2022.json";
+    in_file_electron_veto_    = "data/higgsino/2022/veto_electron_mceff_2022.json";
     in_file_photon_           = "data/higgsino/2022/photon.json";
     in_file_photon_low_       = "data/zgamma/2022/hzg_phidvalidate_2022_scalefactors.json";
-    in_file_photon_mceff_     = "data/zgamma/2022/photon_wp80mceff_2022.json";
-    in_file_muon_             = "data/zgamma/2022/muid_2022.json";
+    in_file_photon_mceff_     = "data/higgsino/2022/photon_wp90_mceff_2022.json";
+    in_file_muon_             = "data/higgsino/2022/signal_muon_mceff_2022.json";
+    in_file_muon_veto_        = "data/higgsino/2022/veto_muon_mceff_2022.json";
     in_file_pu_               = "data/higgsino/2022/puWeights.json";
     in_file_btag_             = "data/higgsino/2022/btagging.json";
     in_file_btag_mceff_       = "data/higgsino/2022/btag_mceff_2022.json";
@@ -152,12 +162,14 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
     ph_shape_weighter_        = make_unique<rw_mmp_r3>();
     zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
   } else if (year=="2022EE"){
-    in_file_electron_         = "data/zgamma/2022EE/hzg_elid_2022EE_scalefactors.json";
+    in_file_electron_         = "data/higgsino/2022EE/signal_electron_mceff_2022EE.json";
     in_file_electron_reco_    = "data/zgamma/2022EE/electron_recoSF2022EE.json";
+    in_file_electron_veto_    = "data/higgsino/2022EE/veto_electron_mceff_2022EE.json";
     in_file_photon_           = "data/higgsino/2022EE/photon.json";
     in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";
-    in_file_photon_mceff_     = "data/zgamma/2022EE/photon_wp80mceff_2022EE.json";
-    in_file_muon_             = "data/zgamma/2022EE/muid_2022EE.json";
+    in_file_photon_mceff_     = "data/higgsino/2022EE/photon_wp90_mceff_2022EE.json";
+    in_file_muon_             = "data/higgsino/2022EE/signal_muon_mceff_2022EE.json";
+    in_file_muon_veto_        = "data/higgsino/2022EE/veto_muon_mceff_2022EE.json";
     in_file_pu_               = "data/higgsino/2022EE/puWeights.json";
     in_file_btag_             = "data/higgsino/2022EE/btagging.json";
     in_file_btag_mceff_       = "data/higgsino/2022EE/btag_mceff_2022EE.json";
@@ -172,12 +184,14 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
     ph_shape_weighter_        = make_unique<rw_mmp_r3>();
     zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
   } else if (year=="2023"){
-    in_file_electron_         = "data/zgamma/2023/hzg_elid_2023_scalefactors.json";
+    in_file_electron_         = "data/higgsino/2023/signal_electron_mceff_2023.json";
     in_file_electron_reco_    = "data/zgamma/2023/electron_recoSF2023.json";
+    in_file_electron_veto_    = "data/higgsino/2023/veto_electron_mceff_2023.json";
     in_file_photon_           = "data/higgsino/2023/photon.json";
     in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";
-    in_file_photon_mceff_     = "data/zgamma/2023/photon_wp80mceff_2023.json";
-    in_file_muon_             = "data/zgamma/2023/hzg_muid_2023_scalefactors.json";
+    in_file_photon_mceff_     = "data/higgsino/2023/photon_wp90_mceff_2023.json";
+    in_file_muon_             = "data/higgsino/2023/signal_muon_mceff_2023.json";
+    in_file_muon_veto_        = "data/higgsino/2023/veto_muon_mceff_2023.json";
     in_file_pu_               = "data/higgsino/2023/puWeights.json";
     in_file_btag_             = "data/higgsino/2023/btagging.json";
     in_file_btag_mceff_       = "data/higgsino/2023/btag_mceff_2023.json";
@@ -189,15 +203,21 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
     key_                      = "2023PromptC";
     puName_                   = "Collisions2023_366403_369802_eraBC_GoldenJson";
     btag_lightname            = "deepJet_light";
+    cs_electron_bpixhole_ = correction::CorrectionSet::from_file(
+        "data/higgsino/2023/signal_electron_mceff_2023_hole.json");
+    cs_electron_veto_bpixhole_ = correction::CorrectionSet::from_file(
+        "data/higgsino/2023/veto_electron_mceff_2023_hole.json");
     ph_shape_weighter_        = make_unique<rw_mmp_r3>();
     zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
   } else if (year=="2023BPix"){
-    in_file_electron_         = "data/zgamma/2023BPix/hzg_elid_2023BPix_scalefactors.json";
+    in_file_electron_         = "data/higgsino/2023BPix/signal_electron_mceff_2023BPix.json";
     in_file_electron_reco_    = "data/zgamma/2023BPix/electron_recoSF2023BPix.json";
+    in_file_electron_veto_    = "data/higgsino/2023BPix/veto_electron_mceff_2023BPix.json";
     in_file_photon_           = "data/higgsino/2023BPix/photon.json";
     in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";
-    in_file_photon_mceff_     = "data/zgamma/2023BPix/photon_wp80mceff_2023BPix.json";
-    in_file_muon_             = "data/zgamma/2023BPix/hzg_muid_2023BPix_scalefactors.json";
+    in_file_photon_mceff_     = "data/higgsino/2023BPix/photon_wp90_mceff_2023BPix.json";
+    in_file_muon_             = "data/higgsino/2023BPix/signal_muon_mceff_2023BPix.json";
+    in_file_muon_veto_        = "data/higgsino/2023BPix/veto_muon_mceff_2023BPix.json";
     in_file_pu_               = "data/higgsino/2023BPix/puWeights.json";
     in_file_btag_             = "data/higgsino/2023BPix/btagging.json";
     in_file_btag_mceff_       = "data/higgsino/2023BPix/btag_mceff_2023BPix.json";
@@ -209,8 +229,10 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
     key_                      = "2023PromptD";
     puName_                   = "Collisions2023_369803_370790_eraD_GoldenJson";
     btag_lightname            = "deepJet_light";
-    cs_electron_bpixhole_     = correction::CorrectionSet::from_file(
-        "data/zgamma/2023BPix/hzg_elid_2023BPixHole_scalefactors.json");
+    cs_electron_bpixhole_ = correction::CorrectionSet::from_file(
+        "data/higgsino/2023BPix/signal_electron_mceff_2023BPix_hole.json");
+    cs_electron_veto_bpixhole_ = correction::CorrectionSet::from_file(
+        "data/higgsino/2023BPix/veto_electron_mceff_2023BPix_hole.json");
     cs_el_hole_iso0p10_       = correction::CorrectionSet::from_file(
         "data/zgamma/2023BPix/hzg_eliso0p1_2023BPixHole_efficiencies.json");
     cs_el_hole_iso0p15_       = correction::CorrectionSet::from_file(
@@ -218,13 +240,14 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
     ph_shape_weighter_        = make_unique<rw_mmp_r3>();
     zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
   } else if (year=="2024"){
-    cout<<"2025 has not been fully implemented in event_weighter. Defaulting to 2024 for some scale factors"<<endl;
-    in_file_electron_         = "data/zgamma/2024/hzg_elid_2024_scalefactors.json";
+    in_file_electron_         = "data/higgsino/2024/signal_electron_mceff_2024.json";
     in_file_electron_reco_    = "data/zgamma/2023/electron_recoSF2023.json";
+    in_file_electron_veto_    = "data/higgsino/2024/veto_electron_mceff_2024.json";
     in_file_photon_           = "data/higgsino/2024/photon.json";
     in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";
-    in_file_photon_mceff_     = "data/zgamma/2024/photon_wp80mceff_2024.json";
-    in_file_muon_             = "data/zgamma/2024/hzg_muid_2024_scalefactors.json";
+    in_file_photon_mceff_     = "data/higgsino/2024/photon_wp90_mceff_2024.json";
+    in_file_muon_             = "data/higgsino/2024/signal_muon_mceff_2024.json";
+    in_file_muon_veto_        = "data/higgsino/2024/veto_muon_mceff_2024.json";
     in_file_pu_               = "data/higgsino/2024/puWeights_BCDEFGHI.json";
     in_file_btag_             = "data/higgsino/2024/btagging.json";
     in_file_btag_mceff_       = "data/zgamma/2024/btag_mceff.json";
@@ -241,12 +264,14 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
     zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
   } else if (year=="2025"){
     cout<<"2025 has not been fully implemented in event_weighter. Defaulting to 2024 for some scale factors"<<endl;
-    in_file_electron_         = "data/zgamma/2025/hzg_elid_2025_scalefactors.json";
+    in_file_electron_         = "data/higgsino/2024/signal_electron_mceff_2024.json";
     in_file_electron_reco_    = "data/zgamma/2023/electron_recoSF2023.json";
+    in_file_electron_veto_    = "data/higgsino/2024/veto_electron_mceff_2024.json"; // placeholder
     in_file_photon_           = "data/higgsino/2025/photon.json";
     in_file_photon_low_       = "data/zgamma/2025/hzg_phidvalidate_2025_scalefactors.json";
-    in_file_photon_mceff_     = "data/zgamma/2024/photon_wp80mceff_2024.json";
+    in_file_photon_mceff_     = "data/higgsino/2024/photon_wp90_mceff_2024.json";
     in_file_muon_             = "data/zgamma/2025/hzg_muid_2025_scalefactors.json";
+    in_file_muon_veto_        = "data/higgsino/2024/veto_muon_mceff_2024.json"; // placeholder
     in_file_pu_               = "data/higgsino/2025/puWeights_2025pp_Summer24_25ns_69200ub.json";
     in_file_btag_             = "data/higgsino/2025/btagging.json";
     in_file_btag_mceff_       = "data/zgamma/2024/btag_mceff.json";
@@ -263,12 +288,14 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
     zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
   } else if (year=="2026"){
     cout<<"2025 has not been fully implemented in event_weighter. Defaulting to 2025 for some scale factors"<<endl;
-    in_file_electron_         = "data/zgamma/2025/hzg_elid_2025_scalefactors.json";
+    in_file_electron_         = "data/higgsino/2024/signal_electron_mceff_2024.json";
     in_file_electron_reco_    = "data/zgamma/2023/electron_recoSF2023.json";
+    in_file_electron_veto_    = "data/higgsino/2024/veto_electron_mceff_2024.json"; // placeholder
     in_file_photon_           = "data/higgsino/2025/photon.json";
     in_file_photon_low_       = "data/zgamma/2025/hzg_phidvalidate_2025_scalefactors.json";
-    in_file_photon_mceff_     = "data/zgamma/2024/photon_wp80mceff_2024.json";
-    in_file_muon_             = "data/zgamma/2025/hzg_muid_2025_scalefactors.json";
+    in_file_photon_mceff_     = "data/higgsino/2024/photon_wp90_mceff_2024.json";
+    in_file_muon_             = "data/higgsino/2024/signal_muon_mceff_2024.json";
+    in_file_muon_veto_        = "data/higgsino/2024/veto_muon_mceff_2024.json"; // placeholder
     in_file_pu_               = "data/higgsino/2025/puWeights_2025pp_Summer24_25ns_69200ub.json";
     in_file_btag_             = "data/higgsino/2025/btagging.json";
     in_file_btag_mceff_       = "data/zgamma/2024/btag_mceff.json";
@@ -287,10 +314,12 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
     cout<<"Year has not been implemented in event_weighter. Defaulting to 2023"<<endl;
     in_file_electron_         = "data/zgamma/2023/hzg_elid_2023_scalefactors.json";
     in_file_electron_reco_    = "data/zgamma/2023/electron_recoSF2023.json";
+    in_file_electron_veto_    = "data/higgsino/2023/veto_electron_mceff_2023.json";
     in_file_photon_           = "data/higgsino/2023/photon.json";
     in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";
     in_file_photon_mceff_     = "data/zgamma/2023/photon_wp80mceff_2023.json";
     in_file_muon_             = "data/zgamma/2023/hzg_muid_2023_scalefactors.json";
+    in_file_muon_veto_        = "data/higgsino/2023/veto_muon_mceff_2023.json";
     in_file_pu_               = "data/higgsino/2023/puWeights.json";
     in_file_btag_             = "data/higgsino/2023/btagging.json";
     in_file_btag_mceff_       = "data/zgamma/2023/btag_mceff.json";
@@ -307,10 +336,12 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
   }
   cs_electron_              = correction::CorrectionSet::from_file(in_file_electron_);
   cs_electron_reco_         = correction::CorrectionSet::from_file(in_file_electron_reco_);
+  cs_electron_veto_         = correction::CorrectionSet::from_file(in_file_electron_veto_);
   cs_photon_                = correction::CorrectionSet::from_file(in_file_photon_);
   cs_photon_low_            = correction::CorrectionSet::from_file(in_file_photon_low_);
   cs_photon_mceff_          = correction::CorrectionSet::from_file(in_file_photon_mceff_);
   cs_muon_                  = correction::CorrectionSet::from_file(in_file_muon_);
+  cs_muon_veto_             = correction::CorrectionSet::from_file(in_file_muon_veto_);
   cs_pileup_                = correction::CorrectionSet::from_file(in_file_pu_);
   cs_btag_                  = correction::CorrectionSet::from_file(in_file_btag_);
   cs_btag_mceff_            = correction::CorrectionSet::from_file(in_file_btag_mceff_);
@@ -332,28 +363,48 @@ EventWeighter::EventWeighter(string year, const vector<float> &btag_wpts){
   map_photon_mceff_         = cs_photon_mceff_->at("effmc");
   map_photon_mcunc_         = cs_photon_mceff_->at("systmc");
   map_electron_id_pass_     = cs_electron_->at("sf_pass");
-  map_electron_id_pass_unc_ = cs_electron_->at("unc_pass");
+  map_electron_id_pass_up_  = cs_electron_->at("sfup_pass");
+  map_electron_id_pass_dn_  = cs_electron_->at("sfdown_pass");
   map_electron_id_fail_     = cs_electron_->at("sf_fail");
-  map_electron_id_fail_unc_ = cs_electron_->at("unc_fail");
+  map_electron_id_fail_up_  = cs_electron_->at("sfup_fail");
+  map_electron_id_fail_dn_  = cs_electron_->at("sfdown_fail");
   map_electron_reco_pass_     = cs_electron_reco_->at("sf_pass");
   map_electron_reco_pass_unc_ = cs_electron_reco_->at("unc_pass");
   map_electron_reco_fail_     = cs_electron_reco_->at("sf_fail");
   map_electron_reco_fail_unc_ = cs_electron_reco_->at("unc_fail");
+  map_electron_veto_pass_     = cs_electron_veto_->at("sf_pass");
+  map_electron_veto_pass_up_  = cs_electron_veto_->at("sfup_pass");
+  map_electron_veto_pass_dn_  = cs_electron_veto_->at("sfdown_pass");
+  map_electron_veto_fail_     = cs_electron_veto_->at("sf_fail");
+  map_electron_veto_fail_up_  = cs_electron_veto_->at("sfup_fail");
+  map_electron_veto_fail_dn_  = cs_electron_veto_->at("sfdown_fail");
   map_photon_id_low_pass_     = cs_photon_low_->at("sf_pass");
   map_photon_id_low_pass_unc_ = cs_photon_low_->at("unc_pass");
   map_ggf_nnlo_             = cs_ggf_nnlo_->at("w_nnlo");
   post_bpix_                = false;
-  if (year == "2023BPix") {
+  if (year == "2023" || year == "2023BPix") {
     map_electron_hole_id_pass_     = cs_electron_bpixhole_->at("sf_pass");
-    map_electron_hole_id_pass_unc_ = cs_electron_bpixhole_->at("unc_pass");
+    map_electron_hole_id_pass_up_  = cs_electron_bpixhole_->at("sfup_pass");
+    map_electron_hole_id_pass_dn_  = cs_electron_bpixhole_->at("sfdown_pass");
     map_electron_hole_id_fail_     = cs_electron_bpixhole_->at("sf_fail");
-    map_electron_hole_id_fail_unc_ = cs_electron_bpixhole_->at("unc_fail");
+    map_electron_hole_id_fail_up_  = cs_electron_bpixhole_->at("sfup_fail");
+    map_electron_hole_id_fail_dn_  = cs_electron_bpixhole_->at("sfdown_fail");
+    map_electron_veto_hole_id_pass_     = cs_electron_bpixhole_->at("sf_pass");
+    map_electron_veto_hole_id_pass_up_  = cs_electron_bpixhole_->at("sfup_pass");
+    map_electron_veto_hole_id_pass_dn_  = cs_electron_bpixhole_->at("sfdown_pass");
+    map_electron_veto_hole_id_fail_     = cs_electron_bpixhole_->at("sf_fail");
+    map_electron_veto_hole_id_fail_up_  = cs_electron_bpixhole_->at("sfup_fail");
+    map_electron_veto_hole_id_fail_dn_  = cs_electron_bpixhole_->at("sfdown_fail");
     post_bpix_                     = true;
   }
   map_muon_id_pass_         = cs_muon_->at("sf_pass");
   map_muon_id_pass_unc_     = cs_muon_->at("unc_pass");
   map_muon_id_fail_         = cs_muon_->at("sf_fail");
   map_muon_id_fail_unc_     = cs_muon_->at("unc_fail");
+  map_muon_veto_pass_       = cs_muon_veto_->at("sf_pass");
+  map_muon_veto_pass_unc_   = cs_muon_veto_->at("unc_pass");
+  map_muon_veto_fail_       = cs_muon_veto_->at("sf_fail");
+  map_muon_veto_fail_unc_   = cs_muon_veto_->at("unc_fail");
   //the tagger drives the correction-set names, overriding anything set in the
   //per-year blocks above. Run 2 btagging.json calls the light-flavour set
   //"incl"; Run 3 files call it "light".
@@ -404,12 +455,12 @@ void EventWeighter::ElectronSF(pico_tree &pico){
         ((pico.out_mc_statusflag().at(imc) & 0x2000)!=0) &&
         ((pico.out_mc_statusflag().at(imc) & 0x1) != 0)) {
       //is electron and last copy and prompt
-      if ((pico.out_mc_pt().at(imc)<7.0f) 
+      if ((pico.out_mc_pt().at(imc)<10.0f) 
           || (fabs(pico.out_mc_eta().at(imc))>2.5f)) continue;
       bool pass_id = false;
-      float reco_pt = -999;
-      float reco_eta = -999;
-      float reco_phi = -999;
+      float reco_pt = -999.0f;
+      float reco_eta = -999.0f;
+      float reco_phi = -999.0f;
       float min_dr = 999;
       for(unsigned iel = 0; iel < pico.out_el_sig().size(); ++iel){
         if (pico.out_el_sig().at(iel)) {
@@ -429,10 +480,7 @@ void EventWeighter::ElectronSF(pico_tree &pico){
         reco_eta = pico.out_mc_eta().at(imc);
         reco_phi = pico.out_mc_phi().at(imc);
       }
-      float sf_reco = 1.0;
-      float unc_reco = 1.0;
       float sf = 1.0;
-      float unc = 1.0;
       float sf_up = 1.0;
       float sf_dn = 1.0;
       bool in_bpix_region = (reco_eta > -1.566 && reco_eta < 0.0
@@ -440,38 +488,31 @@ void EventWeighter::ElectronSF(pico_tree &pico){
       if (pass_id) {
         if (post_bpix_ && in_bpix_region) {
           sf = map_electron_hole_id_pass_->evaluate({reco_pt,reco_eta});
-          unc = map_electron_hole_id_pass_unc_->evaluate({reco_pt,reco_eta});
-          sf_reco = map_electron_reco_pass_->evaluate({reco_pt,reco_eta});
-          unc_reco = map_electron_reco_pass_unc_->evaluate({reco_pt,reco_eta});
+          sf_up = map_electron_hole_id_pass_up_->evaluate({reco_pt,reco_eta});
+          sf_dn = map_electron_hole_id_pass_dn_->evaluate({reco_pt,reco_eta});
         }
         else {
           sf = map_electron_id_pass_->evaluate({reco_pt,reco_eta});
-          unc = map_electron_id_pass_unc_->evaluate({reco_pt,reco_eta});
-          sf_reco = map_electron_reco_pass_->evaluate({reco_pt,reco_eta});
-          unc_reco = map_electron_reco_pass_unc_->evaluate({reco_pt,reco_eta});
+          sf_up = map_electron_id_pass_up_->evaluate({reco_pt,reco_eta});
+          sf_dn = map_electron_id_pass_dn_->evaluate({reco_pt,reco_eta});
         }
       }
       else {
         if (post_bpix_ && in_bpix_region) {
-          sf = map_electron_hole_id_pass_->evaluate({reco_pt,reco_eta});
-          unc = -1.0*map_electron_hole_id_pass_unc_->evaluate({reco_pt,
-                                                               reco_eta});
-          sf_reco = map_electron_reco_fail_->evaluate({reco_pt,reco_eta});
-          unc_reco = -1.0*map_electron_reco_fail_unc_->evaluate({reco_pt,
-                                                                 reco_eta});
+          sf = map_electron_hole_id_fail_->evaluate({reco_pt,reco_eta});
+          sf_up = map_electron_hole_id_fail_up_->evaluate({reco_pt,reco_eta});
+          sf_dn = map_electron_hole_id_fail_dn_->evaluate({reco_pt,reco_eta});
         }
         else {
           sf = map_electron_id_fail_->evaluate({reco_pt,reco_eta});
-          unc = -1.0*map_electron_id_fail_unc_->evaluate({reco_pt,reco_eta});
+          sf_up = map_electron_id_fail_up_->evaluate({reco_pt,reco_eta});
+          sf_dn = map_electron_id_fail_dn_->evaluate({reco_pt,reco_eta});
         }
       }
-      sf_up = (sf+unc)*(sf_reco+unc_reco);
-      sf_dn = (sf-unc)*(sf_reco-unc_reco);
       if (isinf(sf) || isnan(sf)) sf = 1.0;
-      if (isinf(sf_reco) || isnan(sf_reco)) sf_reco = 1.0;
       if (isinf(sf_up) || isnan(sf_up)) sf_up = 1.0;
       if (isinf(sf_dn) || isnan(sf_dn)) sf_dn = 1.0;
-      sf_tot *= sf*sf_reco;
+      sf_tot *= sf; 
       sf_tot_up *= sf_up;
       sf_tot_dn *= fmax(sf_dn,0.0);
     }
@@ -480,6 +521,88 @@ void EventWeighter::ElectronSF(pico_tree &pico){
   pico.out_sys_el().resize(2,1.); 
   pico.out_sys_el()[0] = sf_tot_up;
   pico.out_sys_el()[1] = sf_tot_dn;
+}
+
+void EventWeighter::ElectronVetoSF(pico_tree &pico){
+  float sf_tot = 1.0;
+  float sf_tot_up = 1.0;
+  float sf_tot_dn = 1.0;
+  //SF logic: for each true electron, weight by prob(MC)/prob(data) which is
+  //prob(reco and pass id) or prob(fail)=1-prob(reco and pass id)
+  for (unsigned imc = 0; imc < pico.out_mc_id().size(); imc++) {
+    if (abs(pico.out_mc_id().at(imc))==11 && 
+        ((pico.out_mc_statusflag().at(imc) & 0x2000)!=0) &&
+        ((pico.out_mc_statusflag().at(imc) & 0x1) != 0)) {
+      //is electron and last copy and prompt
+      if ((pico.out_mc_pt().at(imc)<10.0f) 
+          || (fabs(pico.out_mc_eta().at(imc))>2.5f)) continue;
+      bool pass_id = false;
+      float reco_pt = -999.0f;
+      float reco_eta = -999.0f;
+      float reco_phi = -999.0f;
+      float min_dr = 999;
+      for(unsigned iel = 0; iel < pico.out_el_veto().size(); ++iel){
+        if (pico.out_el_veto().at(iel)) {
+          float dr = dR(pico.out_mc_eta().at(imc),pico.out_el_eta().at(iel),
+                        pico.out_mc_phi().at(imc),pico.out_el_phi().at(iel));
+          if (dr < 0.4f && dr < min_dr) {
+            reco_pt = pico.out_el_pt().at(iel);
+            reco_eta = pico.out_el_eta().at(iel);
+            reco_phi = pico.out_el_phi().at(iel);
+            min_dr = dr;
+            pass_id = true;
+          }
+        }
+      }
+      if (reco_pt < 0) {
+        reco_pt = pico.out_mc_pt().at(imc);
+        reco_eta = pico.out_mc_eta().at(imc);
+        reco_phi = pico.out_mc_phi().at(imc);
+      }
+      float sf = 1.0;
+      float sf_up = 1.0;
+      float sf_dn = 1.0;
+      bool in_bpix_region = (reco_eta > -1.566 && reco_eta < 0.0
+                             && reco_phi > -1.2 && reco_phi < -0.8);
+
+      if (pass_id) {
+        if (post_bpix_ && in_bpix_region) {
+          sf = map_electron_veto_hole_id_pass_->evaluate({reco_pt,reco_eta});
+          sf_up = map_electron_veto_hole_id_pass_up_->evaluate({reco_pt,reco_eta});
+          sf_dn = map_electron_veto_hole_id_pass_dn_->evaluate({reco_pt,reco_eta});
+        }
+        else {
+          sf = map_electron_veto_pass_->evaluate({reco_pt,reco_eta});
+          sf_up = map_electron_veto_pass_up_->evaluate({reco_pt,reco_eta});
+          sf_dn = map_electron_veto_pass_dn_->evaluate({reco_pt,reco_eta});
+        }
+      }
+      else {
+        if (post_bpix_ && in_bpix_region) {
+          sf = map_electron_veto_hole_id_fail_->evaluate({reco_pt,reco_eta});
+          sf_up = map_electron_veto_hole_id_fail_up_->evaluate({reco_pt,reco_eta});
+          sf_dn = map_electron_veto_hole_id_fail_dn_->evaluate({reco_pt,reco_eta});
+        }
+        else {
+          sf = map_electron_veto_fail_->evaluate({reco_pt,reco_eta});
+          sf_up = map_electron_veto_fail_up_->evaluate({reco_pt,reco_eta});
+          sf_dn = map_electron_veto_fail_dn_->evaluate({reco_pt,reco_eta});
+        }
+      }
+
+      if (isinf(sf) || isnan(sf)) sf = 1.0;
+      if (isinf(sf_up) || isnan(sf_up)) sf_up = 1.0;
+      if (isinf(sf_dn) || isnan(sf_dn)) sf_dn = 1.0;
+      sf_tot *= sf;
+      sf_tot_up *= sf_up;
+      sf_tot_dn *= fmax(sf_dn,0.0);
+    }
+  }
+  pico.out_w_elveto() = sf_tot;
+  pico.out_sys_elveto().resize(2,1.); 
+  pico.out_sys_elveto()[0] = sf_tot_up;
+  pico.out_sys_elveto()[1] = sf_tot_dn;
+
 }
 
 // note: call after ElectronSF
@@ -506,7 +629,7 @@ void EventWeighter::ElectronMinisoSF(pico_tree &pico){
     float simu_unc_0p10 = 1.0;
     float data_unc_0p15 = 1.0;
     float simu_unc_0p15 = 1.0;
-    if (post_bpix_ && in_bpix_region) {
+    if (post_bpix_ && year_=="2023BPix" && in_bpix_region) {
       data_eff_0p10 = cs_el_hole_iso0p10_->at("effdata")->evaluate({pt,eta});
       simu_eff_0p10 = cs_el_hole_iso0p10_->at("effmc")->evaluate({pt,eta});
       data_eff_0p15 = cs_el_hole_iso0p15_->at("effdata")->evaluate({pt,eta});
@@ -576,9 +699,9 @@ void EventWeighter::ElectronMinisoSF(pico_tree &pico){
     sf_tot_up *= sf_up;
     sf_tot_dn *= sf_dn;
   }
-  pico.out_w_el() *= sf_tot;
-  pico.out_sys_el()[0] *= sf_tot_up;
-  pico.out_sys_el()[1] *= sf_tot_dn;
+  pico.out_w_el() *= 1; //sf_tot;  remove minisoSF for now
+  pico.out_sys_el()[0] *= 1; //sf_tot_up;
+  pico.out_sys_el()[1] *= 1; //sf_tot_dn;
 }
 
 // Photon Total Scale Factors
@@ -621,28 +744,28 @@ void EventWeighter::PhotonSF(pico_tree &pico, bool apply_fail_sf){
     }
     else if (year_=="2022" || year_=="2022EE" 
              || year_=="2023" || year_=="2023BPix" || year_ == "2024") {
-      ev_sf = map_photon_csev_->evaluate({key_, "sf", "MVA80", eta, r9});
-      ev_sfup = map_photon_csev_->evaluate({key_, "sfup", "MVA80", eta, r9});
-      ev_sfdn = map_photon_csev_->evaluate({key_, "sfdown", "MVA80", eta, r9});
-      pv_sf   = map_photon_pixveto_->evaluate({key_, "sf", "MVA80", eta, r9});
-      pv_sfup = map_photon_pixveto_->evaluate({key_, "sfup", "MVA80", eta, r9});
-      pv_sfdn = map_photon_pixveto_->evaluate({key_, "sfdown", "MVA80", eta, r9});
+      ev_sf = map_photon_csev_->evaluate({key_, "sf", "MVA90", eta, r9});
+      ev_sfup = map_photon_csev_->evaluate({key_, "sfup", "MVA90", eta, r9});
+      ev_sfdn = map_photon_csev_->evaluate({key_, "sfdown", "MVA90", eta, r9});
+      pv_sf   = map_photon_pixveto_->evaluate({key_, "sf", "MVA90", eta, r9});
+      pv_sfup = map_photon_pixveto_->evaluate({key_, "sfup", "MVA90", eta, r9});
+      pv_sfdn = map_photon_pixveto_->evaluate({key_, "sfdown", "MVA90", eta, r9});
     }
     else if (year_=="2025" || year_=="2026") {
-      ev_sf   = map_photon_csev_->evaluate({key_, "sf",      "MVA80", eta, r9, pt});
-      ev_sfup = map_photon_csev_->evaluate({key_, "sfup",    "MVA80", eta, r9, pt});
-      ev_sfdn = map_photon_csev_->evaluate({key_, "sfdown",  "MVA80", eta, r9, pt});
-      pv_sf   = map_photon_pixveto_->evaluate({key_, "sf",      "MVA80", eta, r9, pt});
-      pv_sfup = map_photon_pixveto_->evaluate({key_, "sfup",    "MVA80", eta, r9, pt});
-      pv_sfdn = map_photon_pixveto_->evaluate({key_, "sfdown",  "MVA80", eta, r9, pt});
+      ev_sf   = map_photon_csev_->evaluate({key_, "sf",      "MVA90", eta, r9, pt});
+      ev_sfup = map_photon_csev_->evaluate({key_, "sfup",    "MVA90", eta, r9, pt});
+      ev_sfdn = map_photon_csev_->evaluate({key_, "sfdown",  "MVA90", eta, r9, pt});
+      pv_sf   = map_photon_pixveto_->evaluate({key_, "sf",      "MVA90", eta, r9, pt});
+      pv_sfup = map_photon_pixveto_->evaluate({key_, "sfup",    "MVA90", eta, r9, pt});
+      pv_sfdn = map_photon_pixveto_->evaluate({key_, "sfdown",  "MVA90", eta, r9, pt});
     }
-    string wpstring = "wp80";
+    string wpstring = "wp90";
     if (pt<20.0f)
-      wpstring = "wp80Below20";
+      wpstring = "wp90Below20";
     float id_sf = 1.0;
     float id_sfup = 1.0;
     float id_sfdn = 1.0;
-    if (!(year_ == "2023" || year_ == "2023BPix" || year_ == "2024") && pt < 20.0f) {
+    if (!(year_ == "2023" || year_ == "2023BPix" || year_ == "2024" || year_=="2025" || year_=="2026") && pt < 20.0f) {
       id_sf = (map_photon_id_low_pass_->evaluate({pt, eta}));
       float id_unc = map_photon_id_low_pass_unc_->evaluate({pt, eta});
       id_sfup = id_sf+id_unc;
@@ -721,7 +844,7 @@ void EventWeighter::MuonSF(pico_tree &pico){
         && ((pico.out_mc_statusflag().at(imc) & 0x1)!=0)
         && ((pico.out_mc_statusflag().at(imc) & 0x2000)!=0)) {
       //is prompt muon and last copy
-      if (pico.out_mc_pt().at(imc)<5.0f || fabs(pico.out_mc_eta().at(imc))>2.4f) continue;
+      if (pico.out_mc_pt().at(imc)<10.0f || fabs(pico.out_mc_eta().at(imc))>2.4f) continue;
       bool pass_id = false;
       float reco_pt = -999.0f;
       float reco_eta = -999.0f;
@@ -741,9 +864,6 @@ void EventWeighter::MuonSF(pico_tree &pico){
       if (reco_pt < 0) {
         reco_pt = pico.out_mc_pt().at(imc);
         reco_eta = pico.out_mc_eta().at(imc);
-      }
-      if (year_=="2023" || year_=="2023BPix") {
-        reco_eta = fabs(reco_eta);
       }
       float sf = 1.0;
       float sf_up = 1.0;
@@ -771,6 +891,63 @@ void EventWeighter::MuonSF(pico_tree &pico){
   pico.out_sys_mu()[1] = sf_tot_dn;
 }
 
+void EventWeighter::MuonVetoSF(pico_tree &pico){
+  float sf_tot = 1.0;
+  float sf_tot_up = 1.0;
+  float sf_tot_dn = 1.0;
+  //SF logic: for each true electron, weight by prob(MC)/prob(data) which is
+  //prob(reco and pass id) or prob(fail)=1-prob(reco and pass id)
+  for (unsigned imc = 0; imc < pico.out_mc_id().size(); imc++) {
+    if (abs(pico.out_mc_id().at(imc))==13 
+        && ((pico.out_mc_statusflag().at(imc) & 0x1)!=0)
+        && ((pico.out_mc_statusflag().at(imc) & 0x2000)!=0)) {
+      //is prompt muon and last copy
+      if (pico.out_mc_pt().at(imc)<10.0f || fabs(pico.out_mc_eta().at(imc))>2.4f) continue;
+      bool pass_id = false;
+      float reco_pt = -999.0f;
+      float reco_eta = -999.0f;
+      float min_dr = 999.0f;
+      for(unsigned imu = 0; imu < pico.out_mu_veto().size(); ++imu){
+        if (pico.out_mu_veto().at(imu)) {
+          float dr = dR(pico.out_mc_eta().at(imc),pico.out_mu_eta().at(imu),
+                        pico.out_mc_phi().at(imc),pico.out_mu_phi().at(imu));
+          if (dr < 0.1f && dr < min_dr) {
+            reco_pt = pico.out_mu_pt().at(imu);
+            reco_eta = pico.out_mu_eta().at(imu);
+            min_dr = dr;
+            pass_id = true;
+          }
+        }
+      }
+      if (reco_pt < 0) {
+        reco_pt = pico.out_mc_pt().at(imc);
+        reco_eta = pico.out_mc_eta().at(imc);
+      }
+      float sf = 1.0;
+      float sf_up = 1.0;
+      float sf_dn = 1.0;
+      if (pass_id) {
+        sf = map_muon_veto_pass_->evaluate({reco_pt,reco_eta});
+        float unc = map_muon_veto_pass_unc_->evaluate({reco_pt,reco_eta});
+        sf_up = sf+unc;
+        sf_dn = sf-unc;
+      }
+      else {
+        sf = map_muon_veto_fail_->evaluate({reco_pt,reco_eta});
+        float unc = map_muon_veto_fail_unc_->evaluate({reco_pt,reco_eta});
+        sf_up = sf+unc;
+        sf_dn = sf-unc;
+      }
+      sf_tot *= sf;
+      sf_tot_up *= sf_up;
+      sf_tot_dn *= fmax(sf_dn,0.0);
+    }
+  }
+  pico.out_w_muveto() = sf_tot;
+  pico.out_sys_muveto().resize(2,1.); 
+  pico.out_sys_muveto()[0] = sf_tot_up;
+  pico.out_sys_muveto()[1] = sf_tot_dn;
+}
 // note: call after MuonSF
 void EventWeighter::MuonMinisoSF(pico_tree &pico){
   float sf_tot = 1.0;
@@ -839,9 +1016,9 @@ void EventWeighter::MuonMinisoSF(pico_tree &pico){
     sf_tot_up *= sf_up;
     sf_tot_dn *= sf_dn;
   }
-  pico.out_w_mu() *= sf_tot;
-  pico.out_sys_mu()[0] *= sf_tot_up;
-  pico.out_sys_mu()[1] *= sf_tot_dn;
+  pico.out_w_mu() *= 1; //sf_tot;
+  pico.out_sys_mu()[0] *= 1; //sf_tot_up;
+  pico.out_sys_mu()[1] *= 1; //sf_tot_dn;
 }
 
 // Pileup Scale Factors
