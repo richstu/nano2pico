@@ -143,30 +143,16 @@ JetMetProducer::JetMetProducer(int year_, string year_string_,
       map_jec_.push_back(cs_jerc_->compound().at("Summer22_22Sep2023_V4_MC_L1L2L3Res_AK4PFPuppi"));
       map_jec_l1_.push_back(cs_jerc_->at("Summer22_22Sep2023_V4_MC_L1FastJet_AK4PFPuppi"));
     }
-    cs_met_ = correction::CorrectionSet::from_file("data/higgsino/2022/met_xyCorrections_2022_2022.json");
-    map_met_ = cs_met_->at("met_xy_corrections");
     in_file_jetveto_ = "data/higgsino/2022/jetvetomaps.json";
     cs_jetveto_ = correction::CorrectionSet::from_file(in_file_jetveto_);
     map_jetveto_ = cs_jetveto_->at("Summer22_23Sep2023_RunCD_V1");
   }
   else if (year_string=="2022EE") {
-    cs_jerc_ = correction::CorrectionSet::from_file("data/zgamma/2022EE/jet_jerc.json");
+    cs_jerc_ = correction::CorrectionSet::from_file("data/higgsino/2022EE/jet_jerc.json");
     if (isData) {
 //  Newest json version no longer separates Runs E/F/G, old code commented out for reference
         map_jec_.push_back(cs_jerc_->compound().at("Summer22EE_22Sep2023_V4_DATA_L1L2L3Res_AK4PFPuppi"));
         map_jec_l1_.push_back(cs_jerc_->at("Summer22EE_22Sep2023_V4_DATA_L1FastJet_AK4PFPuppi"));
-//      map_jec_.push_back(cs_jerc_->compound().at("Summer22EE_22Sep2023_RunE_V2_DATA_L1L2L3Res_AK4PFPuppi"));
-//      map_jec_l1_.push_back(cs_jerc_->at("Summer22EE_22Sep2023_RunE_V2_DATA_L1FastJet_AK4PFPuppi"));
-//      map_jec_.push_back(cs_jerc_->compound().at("Summer22EE_22Sep2023_RunF_V2_DATA_L1L2L3Res_AK4PFPuppi"));
-//      map_jec_l1_.push_back(cs_jerc_->at("Summer22EE_22Sep2023_RunF_V2_DATA_L1FastJet_AK4PFPuppi"));
-//      map_jec_.push_back(cs_jerc_->compound().at("Summer22EE_22Sep2023_RunG_V2_DATA_L1L2L3Res_AK4PFPuppi"));
-//      map_jec_l1_.push_back(cs_jerc_->at("Summer22EE_22Sep2023_RunG_V2_DATA_L1FastJet_AK4PFPuppi"));
-//      jec_run_start_.push_back(359022);
-//      jec_run_end_.push_back(360331);
-//      jec_run_start_.push_back(360332);
-//      jec_run_end_.push_back(362180);
-//      jec_run_start_.push_back(362350);
-//      jec_run_end_.push_back(362760);
     }
     else {
       map_jes_ = cs_jerc_->at("Summer22EE_22Sep2023_V4_MC_Total_AK4PFPuppi");
@@ -176,8 +162,6 @@ JetMetProducer::JetMetProducer(int year_, string year_string_,
       map_jec_.push_back(cs_jerc_->compound().at("Summer22EE_22Sep2023_V4_MC_L1L2L3Res_AK4PFPuppi"));
       map_jec_l1_.push_back(cs_jerc_->at("Summer22EE_22Sep2023_V4_MC_L1FastJet_AK4PFPuppi"));
     }
-    cs_met_ = correction::CorrectionSet::from_file("data/higgsino/2022EE/met_xyCorrections_2022_2022EE.json");
-    map_met_ = cs_met_->at("met_xy_corrections");
     in_file_jetveto_ = "data/higgsino/2022EE/jetvetomaps.json";
     cs_jetveto_ = correction::CorrectionSet::from_file(in_file_jetveto_);
     map_jetveto_ = cs_jetveto_->at("Summer22EE_23Sep2023_RunEFG_V1");
@@ -190,14 +174,12 @@ JetMetProducer::JetMetProducer(int year_, string year_string_,
     }
     else {
       map_jes_ = cs_jerc_->at("Summer23Prompt23_V4_MC_Total_AK4PFPuppi");
-      map_jersf_ = cs_jerc_->at("Summer23Prompt23_RunCv1234_JRV2_MC_ScaleFactor_AK4PFPuppi");
-      map_jersf_unc_ = cs_jerc_->at("Summer23Prompt23_RunCv1234_JRV2_MC_SFUncertainty_AK4PFPuppi");
-      map_jermc_ = cs_jerc_->at("Summer23Prompt23_RunCv1234_JRV2_MC_PtResolution_AK4PFPuppi");
+      map_jersf_ = cs_jerc_->at("Summer23Prompt23_RunCv1234_JRV3_MC_ScaleFactor_AK4PFPuppi");
+      map_jersf_unc_ = cs_jerc_->at("Summer23Prompt23_RunCv1234_JRV3_MC_SFUncertainty_AK4PFPuppi");
+      map_jermc_ = cs_jerc_->at("Summer23Prompt23_RunCv1234_JRV3_MC_PtResolution_AK4PFPuppi");
       map_jec_.push_back(cs_jerc_->compound().at("Summer23Prompt23_V4_MC_L1L2L3Res_AK4PFPuppi"));
       map_jec_l1_.push_back(cs_jerc_->at("Summer23Prompt23_V4_MC_L1FastJet_AK4PFPuppi"));
     }
-    cs_met_ = correction::CorrectionSet::from_file("data/higgsino/2023/met_xyCorrections_2023_2023.json");
-    map_met_ = cs_met_->at("met_xy_corrections");
     in_file_jetveto_ = "data/higgsino/2023/jetvetomaps.json";
     cs_jetveto_ = correction::CorrectionSet::from_file(in_file_jetveto_);
     map_jetveto_ = cs_jetveto_->at("Summer23Prompt23_RunC_V1");
@@ -210,14 +192,12 @@ JetMetProducer::JetMetProducer(int year_, string year_string_,
     }
     else {
       map_jes_ = cs_jerc_->at("Summer23BPixPrompt23_V4_MC_Total_AK4PFPuppi");
-      map_jersf_ = cs_jerc_->at("Summer23BPixPrompt23_RunD_JRV2_MC_ScaleFactor_AK4PFPuppi");
-      map_jersf_unc_ = cs_jerc_->at("Summer23BPixPrompt23_RunD_JRV2_MC_SFUncertainty_AK4PFPuppi");
-      map_jermc_ = cs_jerc_->at("Summer23BPixPrompt23_RunD_JRV2_MC_PtResolution_AK4PFPuppi");
+      map_jersf_ = cs_jerc_->at("Summer23BPixPrompt23_RunD_JRV3_MC_ScaleFactor_AK4PFPuppi");
+      map_jersf_unc_ = cs_jerc_->at("Summer23BPixPrompt23_RunD_JRV3_MC_SFUncertainty_AK4PFPuppi");
+      map_jermc_ = cs_jerc_->at("Summer23BPixPrompt23_RunD_JRV3_MC_PtResolution_AK4PFPuppi");
       map_jec_.push_back(cs_jerc_->compound().at("Summer23BPixPrompt23_V4_MC_L1L2L3Res_AK4PFPuppi"));
       map_jec_l1_.push_back(cs_jerc_->at("Summer23BPixPrompt23_V4_MC_L1FastJet_AK4PFPuppi"));
     }
-    cs_met_ = correction::CorrectionSet::from_file("data/higgsino/2023BPix/met_xyCorrections_2023_2023BPix.json");
-    map_met_ = cs_met_->at("met_xy_corrections");
     in_file_jetveto_ = "data/higgsino/2023BPix/jetvetomaps.json";
     cs_jetveto_ = correction::CorrectionSet::from_file(in_file_jetveto_);
     map_jetveto_ = cs_jetveto_->at("Summer23BPixPrompt23_RunD_V1");
@@ -687,18 +667,6 @@ void JetMetProducer::PropagateJERC(nano_tree &nano, pico_tree &pico,
       met_phi_corr = map_metphi_mc_->evaluate({met_nom_u, met_phi_u, npvs, run});
     }
   }
-/*  else {
-    float npvs_good = static_cast<float>(nano.PV_npvsGood());
-    if (isData) {
-      met_nom_corr = map_met_->evaluate({"pt", "PuppiMET", year_string, "DATA", "nom", met_nom_u, met_phi_u, npvs_good});
-      met_phi_corr = map_met_->evaluate({"phi", "PuppiMET", year_string, "DATA", "nom", met_nom_u, met_phi_u, npvs_good});
-    }
-    else {
-      met_nom_corr = map_met_->evaluate({"pt", "PuppiMET", year_string, "MC", "nom", met_nom_u, met_phi_u, npvs_good});
-      met_phi_corr = map_met_->evaluate({"phi", "PuppiMET", year_string, "MC", "nom", met_nom_u, met_phi_u, npvs_good});
-    }
-  }
-*/
   pico.out_met() = met_nom_corr;
   pico.out_met_phi() = met_phi_corr;
 
