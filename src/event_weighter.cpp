@@ -160,7 +160,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_electron_reco_    = "data/zgamma/2023/electron.json";
     in_file_electron_mceff_   = "data/zgamma/2023/electron_recomceff_2023.json";
     in_file_photon_           = "data/zgamma/2023/photon.json";
-    in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";
+    in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";//lazy placeholder, using central corrections now
     in_file_photon_mceff_     = "data/zgamma/2023/photon_wp80mceff_2023.json";
     in_file_muon_             = "data/zgamma/2023/hzg_muid_2023_scalefactors.json";
     in_file_pu_               = "data/zgamma/2023/puWeights.json";
@@ -181,7 +181,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_electron_reco_    = "data/zgamma/2023BPix/electron.json";
     in_file_electron_mceff_   = "data/zgamma/2023BPix/electron_recomceff_2023BPix.json";
     in_file_photon_           = "data/zgamma/2023BPix/photon.json";
-    in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";
+    in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";//lazy placeholder, using central corrections now
     in_file_photon_mceff_     = "data/zgamma/2023BPix/photon_wp80mceff_2023BPix.json";
     in_file_muon_             = "data/zgamma/2023BPix/hzg_muid_2023BPix_scalefactors.json";
     in_file_pu_               = "data/zgamma/2023BPix/puWeights.json";
@@ -209,7 +209,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_electron_reco_    = "data/zgamma/2024/electron.json";
     in_file_electron_mceff_   = "data/zgamma/2024/electron_recomceff_2024.json";
     in_file_photon_           = "data/zgamma/2024/photon.json";
-    in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";
+    in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";//lazy placeholder, using central corrections now
     in_file_photon_mceff_     = "data/zgamma/2024/photon_wp80mceff_2024.json";
     in_file_muon_             = "data/zgamma/2024/hzg_muid_2024_scalefactors.json";
     in_file_pu_               = "data/zgamma/2024/puweights_BCDEFGHI.json";
@@ -231,11 +231,11 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_electron_reco_    = "data/zgamma/2025/electron.json";
     in_file_electron_mceff_   = "data/zgamma/2024/electron_recomceff_2024.json";//same mc as 24
     in_file_photon_           = "data/zgamma/2025/photon.json";
-    in_file_photon_low_       = "data/zgamma/2025/hzg_phidvalidate_2025_scalefactors.json";
+    in_file_photon_low_       = "data/zgamma/2025/hzg_phidvalidate_2025_scalefactors.json";//lazy placeholder, using central corrections now
     in_file_photon_mceff_     = "data/zgamma/2024/photon_wp80mceff_2024.json";
     in_file_muon_             = "data/zgamma/2025/hzg_muid_2025_scalefactors.json";
     in_file_pu_               = "data/zgamma/2025/puWeights_2025pp_Summer24_25ns_69200ub.json";
-    in_file_btag_             = "data/zgamma/2025/btagging_v1.json";
+    in_file_btag_             = "data/zgamma/2025/btagging_new.json";
     in_file_btag_mceff_       = "data/zgamma/2024/btag_mceff.json";
     in_file_electron_iso0p10_ = "data/zgamma/2025/hzg_eliso0p1_2025_efficiencies.json";
     in_file_electron_iso0p15_ = "data/zgamma/2025/hzg_eliso0p15_2025_efficiencies.json";
@@ -247,17 +247,17 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     btag_lightname            = "UParTAK4_light";
     ph_shape_weighter_        = make_unique<photon_weighter_mmp2425>();
     zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
-    } else if (year=="2026"){
+  } else if (year=="2026"){
     cout<<"2026 mostly implemented in event_weighter. Defaulting to 2024 for some scale factors."<<endl;
     in_file_electron_         = "data/zgamma/2026/hzg_elid_2026_scalefactors.json";
     in_file_electron_reco_    = "data/zgamma/2025/electron.json";
     in_file_electron_mceff_   = "data/zgamma/2024/electron_recomceff_2024.json";//same mc as 24
     in_file_photon_           = "data/zgamma/2025/photon.json";
-    in_file_photon_low_       = "data/zgamma/2025/hzg_phidvalidate_2025_scalefactors.json";
+    in_file_photon_low_       = "data/zgamma/2025/hzg_phidvalidate_2025_scalefactors.json";//lazy placeholder, using central corrections now
     in_file_photon_mceff_     = "data/zgamma/2024/photon_wp80mceff_2024.json";
     in_file_muon_             = "data/zgamma/2026/hzg_muid_2026_scalefactors.json";
     in_file_pu_               = "data/zgamma/2025/puWeights_2025pp_Summer24_25ns_69200ub.json";
-    in_file_btag_             = "data/zgamma/2025/btagging_v1.json";
+    in_file_btag_             = "data/zgamma/2025/btagging_new.json";
     in_file_btag_mceff_       = "data/zgamma/2024/btag_mceff.json";
     in_file_electron_iso0p10_ = "data/zgamma/2026/hzg_eliso0p1_2026_efficiencies.json";
     in_file_electron_iso0p15_ = "data/zgamma/2026/hzg_eliso0p15_2026_efficiencies.json";
@@ -448,11 +448,7 @@ void EventWeighter::ElectronSF(pico_tree &pico){
           sf_reco = map_electron_reco_->evaluate({yearkey,"sf","RecoBelow20",reco_eta,reco_pt,reco_phi});
           sf_reco_up = map_electron_reco_->evaluate({yearkey,"sfup","RecoBelow20",reco_eta,reco_pt,reco_phi});
           sf_reco_dn = map_electron_reco_->evaluate({yearkey,"sfdown","RecoBelow20",reco_eta,reco_pt,reco_phi});
-        }else if(year_=="2025" || year_=="2026"){//2025 does not have scale factors below 20
-          sf_reco = 1.0f;
-          sf_reco_up = 1.2f;
-          sf_reco_dn = 0.8f;
-        }else{
+        }else{//2025 now has reco below 20
           sf_reco = map_electron_reco_->evaluate({yearkey,"sf","RecoBelow20",reco_eta,reco_pt});
           sf_reco_up = map_electron_reco_->evaluate({yearkey,"sfup","RecoBelow20",reco_eta,reco_pt});
           sf_reco_dn = map_electron_reco_->evaluate({yearkey,"sfdown","RecoBelow20",reco_eta,reco_pt});
@@ -676,7 +672,7 @@ void EventWeighter::PhotonSF(pico_tree &pico){
     float id_sf = 1.0;
     float id_sfup = 1.0;
     float id_sfdn = 1.0;
-    if (!(year_ == "2023" || year_ == "2023BPix" || year_ == "2024") && pt < 20.0f) {//2025 low pt scale factors currently missing. Can replace with michaels or other
+    if (!(year_ == "2023" || year_ == "2023BPix" || year_ == "2024" || year_ == "2025" || year_ == "2026") && pt < 20.0f) {
       id_sf = (map_photon_id_low_pass_->evaluate({pt, eta}));
       float id_unc = map_photon_id_low_pass_unc_->evaluate({pt, eta});
       id_sfup = id_sf+id_unc;
