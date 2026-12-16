@@ -620,7 +620,6 @@ int main(int argc, char *argv[]){
     float w_photon(1.);
     vector<float> sys_lep(2,1.), sys_fs_lep(2,1.);
     vector<float> sys_photon(2,1.), sys_photon_csev(2,1.);
-
     if (isData) {
       pico.out_w_btag()    = 1.; 
       pico.out_w_btag_df() = 1.; 
@@ -646,13 +645,15 @@ int main(int argc, char *argv[]){
       if ((!is_preUL) || year>=2022) { //UL or run 3
         // ElectronISO SF need to be implemented for non-HToZgamma
         event_weighter.ElectronSF(pico);
+        event_weighter.ElectronVetoSF(pico);
         event_weighter.ElectronMinisoSF(pico);
         event_weighter.MuonSF(pico);
+        event_weighter.MuonVetoSF(pico);
         event_weighter.MuonMinisoSF(pico);
         event_weighter.PileupSF(pico);
         event_weighter.bTaggingSF(pico);
         event_weighter.jetpuIdSF(pico, min_jet_pt);
-        event_weighter.PhotonSF(pico, /*apply_fail_sf=*/!isHiggsino);
+        event_weighter.PhotonSF(pico, true); // apply fail SF for higgsinos (needed for 4b) /*apply_fail_sf=*/!isHiggsino);
         event_weighter.PhotonShapeSF(pico);
         event_weighter.FakePhotonSF(pico);
         event_weighter.ZISRSF(pico);
@@ -724,6 +725,7 @@ int main(int argc, char *argv[]){
           pico.out_w_lep() = w_lep;
           pico.out_sys_lep() = sys_lep;
         }
+        pico.out_w_lep() = w_lep;
         pico.out_w_pu() = 1.; // To be implemented
         pico.out_w_phshape() = 1.;
         pico.out_w_fakephoton() = 1.;
@@ -799,6 +801,8 @@ int main(int argc, char *argv[]){
       
       wgt_sums.out_w_el()      += pico.out_w_el();
       wgt_sums.out_w_mu()      += pico.out_w_mu();
+      wgt_sums.out_w_elveto()  += pico.out_w_elveto();
+      wgt_sums.out_w_muveto()  += pico.out_w_muveto();
       wgt_sums.out_w_photon()  += pico.out_w_photon();
       wgt_sums.out_w_phshape() += pico.out_w_phshape();
       wgt_sums.out_w_btag()    += pico.out_w_btag();

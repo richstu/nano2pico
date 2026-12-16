@@ -784,7 +784,7 @@ bool EventTools::SaveTriggerDecisions(nano_tree& nano, pico_tree& pico, bool isZ
                                             nano.HLT_PFHT250() || nano.HLT_PFHT350();
   pico.out_HLT_PFJet500() = nano.HLT_PFJet500();
   pico.out_HLT_PFHT125() = nano.HLT_PFHT125();
-  pico.out_HLT_PFHT200() = nano.HLT_PFHT125();
+  pico.out_HLT_PFHT200() = nano.HLT_PFHT200();
   pico.out_HLT_PFHT300() = nano.HLT_PFHT300();
   pico.out_HLT_PFHT400() = nano.HLT_PFHT400();
   pico.out_HLT_PFHT475() = nano.HLT_PFHT475();
