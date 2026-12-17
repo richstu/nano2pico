@@ -79,7 +79,7 @@ EventTools::EventTools(const string &name_, int year_, bool isData_, float nanoa
   if(Contains(name, "WJetsToLNu") || Contains(name,"WGToLNuG_01J"))
     isWJ = true;
 
-  if(Contains(name,"EWKZ2Jets") || Contains(name, "ZGamma2JToGamma2L2J_EWK"))
+  if(Contains(name,"EWKZ2Jets") || Contains(name, "ZGamma2JToGamma2L2J_EWK") || Contains(name, "EWK-ZG2JtoG2L2J"))
     isEWKZ = true;
 
   if(Contains(name, "WW") && !Contains(name,"WWW") && !Contains(name,"WWZ") && !Contains(name,"HToWW") && !Contains(name,"TChiHH"))
@@ -102,7 +102,7 @@ EventTools::EventTools(const string &name_, int year_, bool isData_, float nanoa
   if(Contains(name,"DYGto2LG-1Jets_Bin-MLL-50")){ has_photon_in_sample = true;  overlap_removal_key = "DY";}
 
   //TTbar samples
-  if(Contains(name,"TTTo2L2Nu") || Contains(name,"TTtoLNu2Q") || Contains(name,"TTJets") || Contains(name,"TTTo2L2Nu")){has_photon_in_sample = false; overlap_removal_key = "TT";}
+  if(Contains(name,"TTTo2L2Nu") || Contains(name,"TTtoLNu2Q") || Contains(name,"TTJets") || Contains(name,"TTTo2L2Nu") || Contains(name,"TTto2L2Nu")){has_photon_in_sample = false; overlap_removal_key = "TT";}
   if(Contains(name,"TTGJets") || Contains(name,"TTG-1Jets")){       has_photon_in_sample = true; overlap_removal_key = "TT";}
 
   //WJets -- Dont currently have samples for Run 3 so dont apply overlap removal?
@@ -128,8 +128,8 @@ EventTools::EventTools(const string &name_, int year_, bool isData_, float nanoa
   if(Contains(name, "ZZG")){has_photon_in_sample=true; overlap_removal_key = "ZZ";}
 
   //EWK ZG
-  if(Contains(name,"EWKZ2Jets") || Contains(name,"VBFto2L_MLL-50_TuneCP5")){has_photon_in_sample=false; overlap_removal_key = "EWKZ";}
-  if(Contains(name, "ZGamma2JToGamma2L2J_EWK") || Contains(name,"ZG2JtoG2L2J_EWK")){has_photon_in_sample=true; overlap_removal_key = "EWKZ";}
+  if(Contains(name,"EWKZ2Jets") || Contains(name,"VBFto2L_MLL-50_TuneCP5") || Contains(name, "VBFto2L_Bin-MLL-50_TuneCP5")){has_photon_in_sample=false; overlap_removal_key = "EWKZ";}
+  if(Contains(name, "ZGamma2JToGamma2L2J_EWK") || Contains(name,"ZG2JtoG2L2J_EWK") || Contains(name,"EWK-ZG2JtoG2L2J")){has_photon_in_sample=true; overlap_removal_key = "EWKZ";}
 
   //Use the map to set the proper values for overlap removal
   //Will still use some values for overlap removal in case this is incorrect, but will set use_event via the bypass_overlap_removal flag
