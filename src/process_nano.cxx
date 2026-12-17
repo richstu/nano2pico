@@ -544,6 +544,9 @@ int main(int argc, char *argv[]){
       pico.out_w_fs_lep() = 1.;
       pico.out_w_pu() = 1.;
       pico.out_w_photon() = 1.;
+      pico.out_w_phshape() = 1.;
+      pico.out_w_fakephoton() = 1.;
+      pico.out_w_fakeshape() = 1.;
       pico.out_w_trig() = 1.;
       pico.out_w_isr() = 1.;
       pico.out_w_nnlo()   = 1.;
@@ -561,6 +564,7 @@ int main(int argc, char *argv[]){
       // TODO check if photon shape weights are okay without normalization
       event_weighter.PhotonShapeSF(pico);
       event_weighter.FakePhotonSF(pico);
+      event_weighter.FakePhotonShapeSF(pico);
       // TODO check if ISR weights are okay without normalization
       event_weighter.ZISRSF(pico);
       // TODO check if NNLO weights are okay without normalization
@@ -584,6 +588,7 @@ int main(int argc, char *argv[]){
       pico.out_w_photon() = 1.;
       pico.out_w_phshape() = 1.;
       pico.out_w_fakephoton() = 1.;
+      pico.out_w_fakeshape() = 1.;
       //piece of histotical machinery for madgraph tt and gluino samples
       //probably should be deprecated
       isr_tools.WriteISRWeights(pico);
@@ -620,7 +625,7 @@ int main(int argc, char *argv[]){
                             pico.out_w_photon()  * pico.out_w_isr() * 
                             pico.out_w_pu() * pico.out_w_trig() * 
                             pico.out_w_phshape() * pico.out_w_prefire() * 
-                            pico.out_w_fakephoton() * pico.out_w_nnlo();
+                            pico.out_w_fakephoton() * pico.out_w_fakeshape() * pico.out_w_nnlo();
       } else{
         pico.out_weight() = 1.0;
       }

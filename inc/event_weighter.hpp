@@ -12,6 +12,7 @@
 #include "correction.h"
 #include "zgbkg_isr_weighter.hpp"
 #include "photon_shape_weighter.hpp"
+#include "fake_photon_shape_weighter.hpp"
 #include "pico_tree.hpp"
 
 class EventWeighter{
@@ -39,6 +40,8 @@ public:
 
   void FakePhotonSF(pico_tree &pico);
 
+  void FakePhotonShapeSF(pico_tree &pico);
+
   void ZISRSF(pico_tree &pico);
 
   void NNLOCorrection(pico_tree &pico);
@@ -48,6 +51,7 @@ private:
   std::string in_file_photon_;
   std::string in_file_photon_low_;
   std::string in_file_photon_mceff_;
+  std::string in_file_fakephoton_;
   std::string in_file_muon_;
   std::string in_file_pu_;
   std::string in_file_btag_;
@@ -112,6 +116,7 @@ private:
   correction::Correction::Ref map_ggf_nnlo_;
   std::unique_ptr<PhotonShapeWeighter> ph_shape_weighter_;
   std::unique_ptr<ZgBkgIsrWeighter> zgbkg_isr_weighter_;
+  std::unique_ptr<FakePhotonShapeWeighter> fake_ph_shape_weighter_;
   float btag_wp_loose_;
   float btag_wp_medium_;
   float btag_wp_tight_;

@@ -28,6 +28,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_photon_           = "data/zgamma/2016preVFP_UL/photon.json";
     in_file_photon_low_       = "data/zgamma/2016preVFP_UL/hzg_phidel_2016APV_scalefactors.json";
     in_file_photon_mceff_     = "data/zgamma/2016preVFP_UL/photon_wp80mceff_2016APV.json";
+    in_file_fakephoton_       = "data/zgamma/fakephoton_r2.json";
     in_file_muon_             = "data/zgamma/2016postVFP_UL/muid_2016_2016APV.json";
     in_file_pu_               = "data/zgamma/2016preVFP_UL/puWeights.json";
     in_file_btag_             = "data/zgamma/2016preVFP_UL/btagging.json";
@@ -51,6 +52,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_photon_           = "data/zgamma/2016postVFP_UL/photon.json";
     in_file_photon_low_       = "data/zgamma/2016postVFP_UL/hzg_phidvalidate_2016_scalefactors.json";
     in_file_photon_mceff_     = "data/zgamma/2016postVFP_UL/photon_wp80mceff_2016.json";
+    in_file_fakephoton_       = "data/zgamma/fakephoton_r2.json";
     in_file_muon_             = "data/zgamma/2016postVFP_UL/muid_2016_2016APV.json";
     in_file_pu_               = "data/zgamma/2016postVFP_UL/puWeights.json";
     in_file_btag_             = "data/zgamma/2016postVFP_UL/btagging.json";
@@ -74,6 +76,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_photon_           = "data/zgamma/2017_UL/photon.json";
     in_file_photon_low_       = "data/zgamma/2017_UL/hzg_phidvalidate_2017_scalefactors.json";
     in_file_photon_mceff_     = "data/zgamma/2017_UL/photon_wp80mceff_2017.json";
+    in_file_fakephoton_       = "data/zgamma/fakephoton_r2.json";
     in_file_muon_             = "data/zgamma/2017_UL/muid_2017.json";
     in_file_pu_               = "data/zgamma/2017_UL/puWeights.json";
     in_file_btag_             = "data/zgamma/2017_UL/btagging.json";
@@ -97,6 +100,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_photon_           = "data/zgamma/2018_UL/photon.json";
     in_file_photon_low_       = "data/zgamma/2018_UL/hzg_phidvalidate_2018_scalefactors.json";
     in_file_photon_mceff_     = "data/zgamma/2018_UL/photon_wp80mceff_2018.json";
+    in_file_fakephoton_       = "data/zgamma/fakephoton_r2.json";
     in_file_muon_             = "data/zgamma/2018_UL/muid_2018.json";
     in_file_pu_               = "data/zgamma/2018_UL/puWeights.json";
     in_file_btag_             = "data/zgamma/2018_UL/btagging.json";
@@ -120,6 +124,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_photon_           = "data/zgamma/2022/photon.json";
     in_file_photon_low_       = "data/zgamma/2022/hzg_phidvalidate_2022_scalefactors.json";
     in_file_photon_mceff_     = "data/zgamma/2022/photon_wp80mceff_2022.json";
+    in_file_fakephoton_       = "data/zgamma/hzg_fakephoton_2223_scalefactors.json";
     in_file_muon_             = "data/zgamma/2022/muid_2022.json";
     in_file_pu_               = "data/zgamma/2022/puWeights.json";
     in_file_btag_             = "data/zgamma/2022/btagging.json";
@@ -133,7 +138,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     puName_                   = "Collisions2022_355100_357900_eraBCD_GoldenJson";
     btag_lightname            = "deepJet_light";
     ph_shape_weighter_        = make_unique<rw_mmp_r3>();
-    zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
+    zgbkg_isr_weighter_       = make_unique<kin2223_weighter>();
   } else if (year=="2022EE"){
     in_file_electron_         = "data/zgamma/2022EE/hzg_elid_2022EE_scalefactors.json";
     in_file_electron_reco_    = "data/zgamma/2022EE/electron.json";
@@ -141,6 +146,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_photon_           = "data/zgamma/2022EE/photon.json";
     in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";
     in_file_photon_mceff_     = "data/zgamma/2022EE/photon_wp80mceff_2022EE.json";
+    in_file_fakephoton_       = "data/zgamma/hzg_fakephoton_2223_scalefactors.json";
     in_file_muon_             = "data/zgamma/2022EE/muid_2022EE.json";
     in_file_pu_               = "data/zgamma/2022EE/puWeights.json";
     in_file_btag_             = "data/zgamma/2022EE/btagging.json";
@@ -154,7 +160,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     puName_                   = "Collisions2022_359022_362760_eraEFG_GoldenJson";
     btag_lightname            = "deepJet_light";
     ph_shape_weighter_        = make_unique<rw_mmp_r3>();
-    zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
+    zgbkg_isr_weighter_       = make_unique<kin2223_weighter>();
   } else if (year=="2023"){
     in_file_electron_         = "data/zgamma/2023/hzg_elid_2023_scalefactors.json";
     in_file_electron_reco_    = "data/zgamma/2023/electron.json";
@@ -162,6 +168,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_photon_           = "data/zgamma/2023/photon.json";
     in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";//lazy placeholder, using central corrections now
     in_file_photon_mceff_     = "data/zgamma/2023/photon_wp80mceff_2023.json";
+    in_file_fakephoton_       = "data/zgamma/hzg_fakephoton_2223_scalefactors.json";
     in_file_muon_             = "data/zgamma/2023/hzg_muid_2023_scalefactors.json";
     in_file_pu_               = "data/zgamma/2023/puWeights.json";
     in_file_btag_             = "data/zgamma/2023/btagging.json";
@@ -175,7 +182,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     puName_                   = "Collisions2023_366403_369802_eraBC_GoldenJson";
     btag_lightname            = "deepJet_light";
     ph_shape_weighter_        = make_unique<rw_mmp_r3>();
-    zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
+    zgbkg_isr_weighter_       = make_unique<kin2223_weighter>();
   } else if (year=="2023BPix"){
     in_file_electron_         = "data/zgamma/2023BPix/hzg_elid_2023BPix_scalefactors.json";
     in_file_electron_reco_    = "data/zgamma/2023BPix/electron.json";
@@ -183,6 +190,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_photon_           = "data/zgamma/2023BPix/photon.json";
     in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";//lazy placeholder, using central corrections now
     in_file_photon_mceff_     = "data/zgamma/2023BPix/photon_wp80mceff_2023BPix.json";
+    in_file_fakephoton_       = "data/zgamma/hzg_fakephoton_2223_scalefactors.json";
     in_file_muon_             = "data/zgamma/2023BPix/hzg_muid_2023BPix_scalefactors.json";
     in_file_pu_               = "data/zgamma/2023BPix/puWeights.json";
     in_file_btag_             = "data/zgamma/2023BPix/btagging.json";
@@ -202,7 +210,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     cs_el_hole_iso0p15_       = correction::CorrectionSet::from_file(
         "data/zgamma/2023BPix/hzg_eliso0p15_2023BPixHole_efficiencies.json");
     ph_shape_weighter_        = make_unique<rw_mmp_r3>();
-    zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
+    zgbkg_isr_weighter_       = make_unique<kin2223_weighter>();
   } else if (year=="2024"){
     cout<<"2024 has not been fully implemented in event_weighter. Defaulting to 2023 for some scale factors"<<endl;
     in_file_electron_         = "data/zgamma/2024/hzg_elid_2024_scalefactors.json";
@@ -211,6 +219,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_photon_           = "data/zgamma/2024/photon.json";
     in_file_photon_low_       = "data/zgamma/2022EE/hzg_phidvalidate_2022EE_scalefactors.json";//lazy placeholder, using central corrections now
     in_file_photon_mceff_     = "data/zgamma/2024/photon_wp80mceff_2024.json";
+    in_file_fakephoton_       = "data/zgamma/2024/hzg_fakephoton_2024_scalefactors.json";
     in_file_muon_             = "data/zgamma/2024/hzg_muid_2024_scalefactors.json";
     in_file_pu_               = "data/zgamma/2024/puweights_BCDEFGHI.json";
     in_file_btag_             = "data/zgamma/2024/btagging.json";
@@ -223,8 +232,9 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     key_                      = "2024Prompt";
     puName_                   = "Collisions24_BCDEFGHI_goldenJSON";
     btag_lightname            = "UParTAK4_light";
-    ph_shape_weighter_        = make_unique<photon_weighter_mmp2425>();
-    zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
+    ph_shape_weighter_        = make_unique<photon_weighter_mmp24>();
+    zgbkg_isr_weighter_       = make_unique<kin24_weighter>();
+    fake_ph_shape_weighter_   = make_unique<fakeshape2426_weighter>("2024");
   } else if (year=="2025"){
     cout<<"2025 mostly implemented in event_weighter. Defaulting to 2024 for some scale factors"<<endl;
     in_file_electron_         = "data/zgamma/2025/hzg_elid_2025_scalefactors.json";
@@ -233,6 +243,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_photon_           = "data/zgamma/2025/photon.json";
     in_file_photon_low_       = "data/zgamma/2025/hzg_phidvalidate_2025_scalefactors.json";//lazy placeholder, using central corrections now
     in_file_photon_mceff_     = "data/zgamma/2024/photon_wp80mceff_2024.json";
+    in_file_fakephoton_       = "data/zgamma/2025/hzg_fakephoton_2025_scalefactors.json";
     in_file_muon_             = "data/zgamma/2025/hzg_muid_2025_scalefactors.json";
     in_file_pu_               = "data/zgamma/2025/puWeights_2025pp_Summer24_25ns_69200ub.json";
     in_file_btag_             = "data/zgamma/2025/btagging_new.json";
@@ -245,8 +256,9 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     key_                      = "2025Prompt";
     puName_                   = "Collisions25_goldenJSON";
     btag_lightname            = "UParTAK4_light";
-    ph_shape_weighter_        = make_unique<photon_weighter_mmp2425>();
-    zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
+    ph_shape_weighter_        = make_unique<photon_weighter_mmp25>();
+    zgbkg_isr_weighter_       = make_unique<kin25_weighter>();
+    fake_ph_shape_weighter_   = make_unique<fakeshape2426_weighter>("2025");
   } else if (year=="2026"){
     cout<<"2026 mostly implemented in event_weighter. Defaulting to 2024 for some scale factors."<<endl;
     in_file_electron_         = "data/zgamma/2026/hzg_elid_2026_scalefactors.json";
@@ -255,6 +267,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_photon_           = "data/zgamma/2025/photon.json";
     in_file_photon_low_       = "data/zgamma/2025/hzg_phidvalidate_2025_scalefactors.json";//lazy placeholder, using central corrections now
     in_file_photon_mceff_     = "data/zgamma/2024/photon_wp80mceff_2024.json";
+    in_file_fakephoton_       = "data/zgamma/2026/hzg_fakephoton_2026_scalefactors.json";
     in_file_muon_             = "data/zgamma/2026/hzg_muid_2026_scalefactors.json";
     in_file_pu_               = "data/zgamma/2025/puWeights_2025pp_Summer24_25ns_69200ub.json";
     in_file_btag_             = "data/zgamma/2025/btagging_new.json";
@@ -267,8 +280,9 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     key_                      = "2025Prompt";
     puName_                   = "Collisions25_goldenJSON";
     btag_lightname            = "UParTAK4_light";
-    ph_shape_weighter_        = make_unique<photon_weighter_mmp2425>();
-    zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
+    ph_shape_weighter_        = make_unique<photon_weighter_mmp26>();
+    zgbkg_isr_weighter_       = make_unique<kin26_weighter>();
+    fake_ph_shape_weighter_   = make_unique<fakeshape2426_weighter>("2026");
 
   } else {
     cout<<"Year has not been implemented in event_weighter. Defaulting to 2025"<<endl;
@@ -278,6 +292,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_photon_           = "data/zgamma/2025/photon.json";
     in_file_photon_low_       = "data/zgamma/2025/hzg_phidvalidate_2025_scalefactors.json";
     in_file_photon_mceff_     = "data/zgamma/2024/photon_wp80mceff_2024.json";
+    in_file_fakephoton_       = "data/zgamma/2026/hzg_fakephoton_2026_scalefactors.json";
     in_file_muon_             = "data/zgamma/2025/hzg_muid_2025_scalefactors.json";
     in_file_pu_               = "data/zgamma/2025/puWeights_2025pp_Summer24_25ns_69200ub.json";
     in_file_btag_             = "data/zgamma/2025/btagging_v1.json";
@@ -290,8 +305,9 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     key_                      = "2025Prompt";
     puName_                   = "Collisions25_goldenJSON";
     btag_lightname            = "UParTAK4_light";
-    ph_shape_weighter_        = make_unique<photon_weighter_mmp2425>();
-    zgbkg_isr_weighter_       = make_unique<kinr3_weighter>();
+    ph_shape_weighter_        = make_unique<photon_weighter_mmp26>();
+    zgbkg_isr_weighter_       = make_unique<kin26_weighter>();
+    fake_ph_shape_weighter_   = make_unique<fakeshape2426_weighter>("2026");
   }
   cs_electron_              = correction::CorrectionSet::from_file(in_file_electron_);
   cs_electron_reco_         = correction::CorrectionSet::from_file(in_file_electron_reco_);//add this for mceff
@@ -310,7 +326,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
   cs_el_iso0p15_            = correction::CorrectionSet::from_file(in_file_electron_iso0p15_);
   cs_mu_iso0p10_            = correction::CorrectionSet::from_file(in_file_muon_iso0p10_);
   cs_mu_iso0p15_            = correction::CorrectionSet::from_file(in_file_muon_iso0p15_);
-  cs_fakephoton_            = correction::CorrectionSet::from_file("data/zgamma/fakephoton.json");
+  cs_fakephoton_            = correction::CorrectionSet::from_file(in_file_fakephoton_);
   cs_ggf_nnlo_              = correction::CorrectionSet::from_file(in_file_ggf_nnlo_);
   map_photon_id_            = cs_photon_->at(photon_idmapname);
   map_photon_csev_          = cs_photon_->at(photon_csevmapname);
@@ -344,7 +360,6 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
   } else map_btag_          = cs_btag_->at("deepJet_comb");
   map_udsgtag_              = cs_btag_->at(btag_lightname);
   map_pileup_               = cs_pileup_->at(puName_);
-  map_fakephoton_           = cs_fakephoton_->at("fakephoton_corrections");
   year_                     = year;
   btag_wp_loose_            = btag_wpts[0];
   btag_wp_medium_           = btag_wpts[1];
@@ -1296,17 +1311,47 @@ void EventWeighter::FakePhotonSF(pico_tree &pico) {
     pico.out_w_fakephoton() = 1.0f;
     return;
   }
-  string run = "run3";
+  string eras = year_;
   int this_photon_isjet = 0;
   if (year_=="2016APV" || year_=="2016" || year_=="2017" || year_=="2018")
-    run = "run2";
+    eras = "run2";
+  if (year_=="2022" || year_=="2022EE" || year_=="2023" || year_=="2023BPix")
+    eras = "run3";
   if (pico.out_photon_hardprocess()[0])
     this_photon_isjet = 1;
   float ph_pt = pico.out_photon_pt()[0];
   float ph_abseta = fabs(pico.out_photon_eta()[0]);
-  float sf_fp = map_fakephoton_->evaluate({run, this_photon_isjet, ph_pt, 
+  float sf_fp = map_fakephoton_->evaluate({eras, this_photon_isjet, ph_pt, 
                                            ph_abseta});
   pico.out_w_fakephoton() = sf_fp;
+}
+
+void EventWeighter::FakePhotonShapeSF(pico_tree &pico) {
+  pico.out_w_fakeshape() = 1.0f;
+  if (!(year_=="2024" || year_=="2025" || year_=="2026")) return;
+  if (!(pico.out_type() >= 6000 && pico.out_type() < 7000)
+        || pico.out_nphoton() < 1) return;
+  if (pico.out_photon_pflavor()[0]==1) return;
+
+  float ph_pt = pico.out_photon_pt()[0];
+  float ph_abseta = fabs(pico.out_photon_eta()[0]);
+  float ph_idmva = pico.out_photon_idmva()[0];
+  float ph_relerr = static_cast<float>(pico.out_photon_energyErr()[0]/
+                                       (ph_pt*TMath::CosH(ph_abseta)));
+  //no weight (and no normalization) if inputs are not valid
+  if (!isfinite(ph_pt) || !isfinite(ph_abseta) || !isfinite(ph_idmva)
+      || !(ph_relerr >= 0.0f && ph_relerr < 1.0f)) return;
+
+  float dnn_output = fake_ph_shape_weighter_->evaluate(
+      {ph_pt, ph_abseta, ph_idmva, ph_relerr});
+  float weight = (dnn_output/(1.0-dnn_output));
+  if (fabs(weight) > 5.0)
+    weight = 5.0*(weight/fabs(weight));
+  if (isnan(weight) || isinf(weight)) weight = 1.0;
+  //same jet/pileup flag as FakePhotonSF, applied after clipping
+  weight *= fake_ph_shape_weighter_->norm_factor(
+      pico.out_photon_hardprocess()[0], ph_pt, ph_abseta);
+  pico.out_w_fakeshape() = weight;
 }
 
 // Z ISR/kinematics SF
@@ -1332,6 +1377,8 @@ void EventWeighter::ZISRSF(pico_tree &pico){
   if (fabs(weight) > 5.0)
     weight = 5.0*(weight/fabs(weight));
   if (isnan(weight) || isinf(weight)) weight = 1.0;
+  weight *= zgbkg_isr_weighter_->njet_factor(
+      static_cast<unsigned>(pico.out_njet()));
   pico.out_w_isr() = weight;
 }
 

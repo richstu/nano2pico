@@ -1,0 +1,133 @@
+{
+ "schema_version": 2,
+ "description": "HZgamma fake-photon SF 2022 (n2p set, published v4 of 2026-12-13)",
+ "corrections": [
+  {
+   "name": "fakephoton_corrections",
+   "version": 1,
+   "inputs": [
+    {
+     "name": "run",
+     "type": "string",
+     "description": "run2 or run3 (nano2pico); 2024, 2025 or 2026 (per-era SF)"
+    },
+    {
+     "name": "isjet",
+     "type": "int",
+     "description": "isjet"
+    },
+    {
+     "name": "pt",
+     "type": "real",
+     "description": "pt"
+    },
+    {
+     "name": "abseta",
+     "type": "real",
+     "description": "eta"
+    }
+   ],
+   "output": {
+    "name": "sf",
+    "type": "real",
+    "description": "fake photon SF"
+   },
+   "data": {
+    "nodetype": "category",
+    "input": "run",
+    "content": [
+     {
+      "key": "2022",
+      "value": {
+       "nodetype": "category",
+       "input": "isjet",
+       "content": [
+        {
+         "key": 1,
+         "value": {
+          "nodetype": "multibinning",
+          "inputs": [
+           "pt",
+           "abseta"
+          ],
+          "edges": [
+           [
+            15.0,
+            20.0,
+            30.0,
+            500.0
+           ],
+           [
+            0.0,
+            0.8,
+            1.5,
+            2.0,
+            2.5
+           ]
+          ],
+          "content": [
+           0.9249393466040922,
+           0.8613723581475793,
+           1.0303030041628638,
+           1.3541706217882592,
+           1.0324706784837074,
+           1.0641450071739793,
+           1.0947815725018797,
+           1.1780025786782462,
+           0.9673527286073818,
+           0.8842567797035312,
+           0.9524899118258553,
+           1.0512045837445791
+          ],
+          "flow": "clamp"
+         }
+        },
+        {
+         "key": 0,
+         "value": {
+          "nodetype": "multibinning",
+          "inputs": [
+           "pt",
+           "abseta"
+          ],
+          "edges": [
+           [
+            15.0,
+            20.0,
+            30.0,
+            500.0
+           ],
+           [
+            0.0,
+            0.8,
+            1.5,
+            2.0,
+            2.5
+           ]
+          ],
+          "content": [
+           1.189873211810631,
+           1.1567800741490162,
+           1.1570944684907207,
+           1.2673848965658223,
+           1.2218061377719611,
+           1.0884765526913327,
+           1.1628190906507434,
+           1.2306900573649586,
+           1.3365573277345755,
+           1.6363212449464541,
+           1.4230093232190157,
+           1.1223019058939725
+          ],
+          "flow": "clamp"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "description": "DY fake-photon SF for 2022 (two-template dphi(gamma,MHT) fit on the Sideband; photon sigma_E/E as nano2pico, MC with the w_isr network run3_2223_n2p incl. its n_jets factor and the w_phshape network run3_2223_n2p; one combined fit over 2022-23). Source key fakephoton.json run '2223_n2p'."
+  }
+ ]
+}
