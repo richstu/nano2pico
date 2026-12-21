@@ -358,8 +358,8 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
   map_muon_id_fail_unc_     = cs_muon_->at("unc_fail");
   if(year == "2024" || year == "2025" || year == "2026") {
     map_btag_               = cs_btag_->at("UParTAK4_comb");
-  //} else if(year =="2022" || year == "2022EE" || year == "2023" || year == "2023BPix"){
-  //  map_btag_               = cs_btag_->at("particleNet_comb");
+  } else if(year =="2022" || year == "2022EE" || year == "2023" || year == "2023BPix"){
+    map_btag_               = cs_btag_->at("particleNet_comb");
   }
   else map_btag_          = cs_btag_->at("deepJet_comb");
   map_udsgtag_              = cs_btag_->at(btag_lightname);
