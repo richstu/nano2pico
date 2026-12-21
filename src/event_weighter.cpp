@@ -136,7 +136,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_ggf_nnlo_         = "data/zgamma/GluGluHToZG_NNLO_reweight_run3.json";
     key_                      = "2022Re-recoBCD";
     puName_                   = "Collisions2022_355100_357900_eraBCD_GoldenJson";
-    btag_lightname            = "deepJet_light";
+    btag_lightname            = "particleNet_light";
     ph_shape_weighter_        = make_unique<rw_mmp_r3>();
     zgbkg_isr_weighter_       = make_unique<kin2223_weighter>();
   } else if (year=="2022EE"){
@@ -158,7 +158,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_ggf_nnlo_         = "data/zgamma/GluGluHToZG_NNLO_reweight_run3.json";
     key_                      = "2022Re-recoE+PromptFG";
     puName_                   = "Collisions2022_359022_362760_eraEFG_GoldenJson";
-    btag_lightname            = "deepJet_light";
+    btag_lightname            = "particleNet_light";
     ph_shape_weighter_        = make_unique<rw_mmp_r3>();
     zgbkg_isr_weighter_       = make_unique<kin2223_weighter>();
   } else if (year=="2023"){
@@ -180,7 +180,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_ggf_nnlo_         = "data/zgamma/GluGluHToZG_NNLO_reweight_run3.json";
     key_                      = "2023PromptC";
     puName_                   = "Collisions2023_366403_369802_eraBC_GoldenJson";
-    btag_lightname            = "deepJet_light";
+    btag_lightname            = "particleNet_light";
     ph_shape_weighter_        = make_unique<rw_mmp_r3>();
     zgbkg_isr_weighter_       = make_unique<kin2223_weighter>();
   } else if (year=="2023BPix"){
@@ -202,7 +202,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
     in_file_ggf_nnlo_         = "data/zgamma/GluGluHToZG_NNLO_reweight_run3.json";
     key_                      = "2023PromptD";
     puName_                   = "Collisions2023_369803_370790_eraD_GoldenJson";
-    btag_lightname            = "deepJet_light";
+    btag_lightname            = "particleNet_light";
     cs_electron_bpixhole_     = correction::CorrectionSet::from_file(
         "data/zgamma/2023BPix/hzg_elid_2023BPixHole_scalefactors.json");
     cs_el_hole_iso0p10_       = correction::CorrectionSet::from_file(
@@ -358,7 +358,10 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
   map_muon_id_fail_unc_     = cs_muon_->at("unc_fail");
   if(year == "2024" || year == "2025" || year == "2026") {
     map_btag_               = cs_btag_->at("UParTAK4_comb");
-  } else map_btag_          = cs_btag_->at("deepJet_comb");
+  //} else if(year =="2022" || year == "2022EE" || year == "2023" || year == "2023BPix"){
+  //  map_btag_               = cs_btag_->at("particleNet_comb");
+  }
+  else map_btag_          = cs_btag_->at("deepJet_comb");
   map_udsgtag_              = cs_btag_->at(btag_lightname);
   map_pileup_               = cs_pileup_->at(puName_);
   year_                     = year;
@@ -1006,7 +1009,7 @@ void EventWeighter::bTaggingSF(pico_tree &pico){
       //currently, do not propoagate MC stats (negligible WRT SFs)
       float btag_score = 0.f;
       if(year_ == "2024" || year_ == "2025" || year_ == "2026") btag_score = pico.out_jet_btaguptb().at(ijet);
-      else if (year_=="2022" || year_ == "2022EE" || year_ =="2023" || year_ =="2023BPix") btag_score = pico.out_jet_pnetb().at(ijet);
+      else if (year_=="2022" || year_ == "2022EE" || year_ =="2023" || year_ =="2023BPix") btag_score = pico.out_jet_btagpnetb().at(ijet);
       else btag_score = pico.out_jet_deepflav().at(ijet);
       if (btag_score > btag_wp_tight_) { 
         cat_mc_eff = t_mc_eff;
