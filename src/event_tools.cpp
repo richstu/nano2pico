@@ -455,7 +455,7 @@ void EventTools::WriteDataQualityFilters(nano_tree& nano, pico_tree& pico, vecto
   pico.out_pass_cschalo_tight() = nano.Flag_globalSuperTightHalo2016Filter();
   pico.out_pass_hbhe() = nano.Flag_HBHENoiseFilter();
   pico.out_pass_hbheiso() = nano.Flag_HBHENoiseIsoFilter();
-  if (year > 2022){ //not required for Run 3
+  if (year >= 2022){ //not required for Run 3
     pico.out_pass_hbhe() = true;
     pico.out_pass_hbheiso() = true;
   }

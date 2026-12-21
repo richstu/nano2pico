@@ -328,6 +328,7 @@ EventWeighter::EventWeighter(string year, bool isSignal, const vector<float> &bt
   cs_mu_iso0p15_            = correction::CorrectionSet::from_file(in_file_muon_iso0p15_);
   cs_fakephoton_            = correction::CorrectionSet::from_file(in_file_fakephoton_);
   cs_ggf_nnlo_              = correction::CorrectionSet::from_file(in_file_ggf_nnlo_);
+  map_fakephoton_           = cs_fakephoton_->at("fakephoton_corrections");
   map_photon_id_            = cs_photon_->at(photon_idmapname);
   map_photon_csev_          = cs_photon_->at(photon_csevmapname);
   map_photon_mceff_         = cs_photon_mceff_->at("effmc");
@@ -1005,6 +1006,7 @@ void EventWeighter::bTaggingSF(pico_tree &pico){
       //currently, do not propoagate MC stats (negligible WRT SFs)
       float btag_score = 0.f;
       if(year_ == "2024" || year_ == "2025" || year_ == "2026") btag_score = pico.out_jet_btaguptb().at(ijet);
+      else if (year_=="2022" || year_ == "2022EE" || year_ =="2023" || year_ =="2023BPix") btag_score = pico.out_jet_pnetb().at(ijet);
       else btag_score = pico.out_jet_deepflav().at(ijet);
       if (btag_score > btag_wp_tight_) { 
         cat_mc_eff = t_mc_eff;
@@ -1316,7 +1318,7 @@ void EventWeighter::FakePhotonSF(pico_tree &pico) {
   if (year_=="2016APV" || year_=="2016" || year_=="2017" || year_=="2018")
     eras = "run2";
   if (year_=="2022" || year_=="2022EE" || year_=="2023" || year_=="2023BPix")
-    eras = "run3";
+    eras = "2022"; //this is just how the json is laid out
   if (pico.out_photon_hardprocess()[0])
     this_photon_isjet = 1;
   float ph_pt = pico.out_photon_pt()[0];

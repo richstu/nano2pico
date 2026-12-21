@@ -339,7 +339,7 @@ int main(int argc, char *argv[]){
   // Other tools
   EventTools event_tools(in_path, year, isData, nanoaod_version);
   int event_type = event_tools.GetEventType();
-  bool isDY = ((event_type / 100 == 62) || (event_type / 100 == 63)) && isZgamma;
+  bool isDY = ((event_type / 100 == 62) || (event_type / 100 == 63) || (event_type / 100 == 64) && isZgamma;
   ISRTools isr_tools(in_path, year, nanoaod_version, isData);
 
   double cross_section(1.0); // fb
@@ -599,7 +599,7 @@ int main(int argc, char *argv[]){
     if (!isData) {
       pico.out_w_lumi() = cross_section*nano.genWeight()*sf_splitfactor
                           /mc_metadata.gen_event_sumw;
-      if (isSignal && mc_metadata.lhe_scale_sumw.size() != 9) {
+     if (isSignal && mc_metadata.lhe_scale_sumw.size() == 9) {
         //formats sometimes vary by mc sample, only using systematics if in primary (9 var) format
         pico.out_sys_murf().resize(MURF_VARIATIONS,1.); 
         for (int imurf = 0; imurf < MURF_VARIATIONS; imurf++) {
