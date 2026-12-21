@@ -12,6 +12,7 @@ class ZgBkgIsrWeighter {
 public: 
   virtual ~ZgBkgIsrWeighter() = default;
   virtual float evaluate(std::vector<float> input) const = 0;
+  virtual float njet_factor(unsigned /*njet*/) const { return 1.0f; }
 };
 
 /*!\class kinr2_weighter
@@ -47,20 +48,24 @@ private:
   std::vector<std::vector<float>> bias;
 };
 
-/*!\class kinr3_weighter
+/*!\class kin2223_weighter
  class containing DNN such as one produced by TensorFlow
  */
-class kinr3_weighter : public ZgBkgIsrWeighter{
+class kin2223_weighter : public ZgBkgIsrWeighter{
 public:
   /*!\brief Standard constrctor for initializing DNN
    */
-  kinr3_weighter();
+  kin2223_weighter();
 
   enum class ActivationType{relu, elu, sigmoid};
 
   /*!\brief evaluates DNN score at a point input
    */
   float evaluate(std::vector<float> input) const;
+
+  /*!\brief normalization factor for events with njet jets
+   */
+  float njet_factor(unsigned njet) const;
 
 private:
   std::vector<float> scale(std::vector<float> input) const;
@@ -75,9 +80,117 @@ private:
   std::vector<float> scale_mean;
   std::vector<float> scale_stdv;
   std::vector<unsigned> n_unit;
-  std::vector<kinr3_weighter::ActivationType> activation_type;
+  std::vector<kin2223_weighter::ActivationType> activation_type;
   std::vector<std::vector<std::vector<float>>> weight;
   std::vector<std::vector<float>> bias;
+  std::vector<float> njet_k;
 };
+
+class kin24_weighter : public ZgBkgIsrWeighter{
+public:
+  /*!\brief Standard constrctor for initializing DNN
+   */
+  kin24_weighter();
+
+  enum class ActivationType{relu, elu, sigmoid};
+
+  /*!\brief evaluates DNN score at a point input
+   */
+  float evaluate(std::vector<float> input) const;
+
+  /*!\brief normalization factor for events with njet jets
+   */
+  float njet_factor(unsigned njet) const;
+
+private:
+  std::vector<float> scale(std::vector<float> input) const;
+  float dot_product(std::vector<float> x, std::vector<float> y) const;
+  float relu(float x) const;
+  float elu(float x) const;
+  float sigmoid(float x) const;
+
+  unsigned n_layer;
+  unsigned n_input;
+  std::vector<float> scale_lamb;
+  std::vector<float> scale_mean;
+  std::vector<float> scale_stdv;
+  std::vector<unsigned> n_unit;
+  std::vector<kin24_weighter::ActivationType> activation_type;
+  std::vector<std::vector<std::vector<float>>> weight;
+  std::vector<std::vector<float>> bias;
+  std::vector<float> njet_k;
+};
+
+class kin25_weighter : public ZgBkgIsrWeighter{
+public:
+  /*!\brief Standard constrctor for initializing DNN
+   */
+  kin25_weighter();
+
+  enum class ActivationType{relu, elu, sigmoid};
+
+  /*!\brief evaluates DNN score at a point input
+   */
+  float evaluate(std::vector<float> input) const;
+
+  /*!\brief normalization factor for events with njet jets
+   */
+  float njet_factor(unsigned njet) const;
+
+private:
+  std::vector<float> scale(std::vector<float> input) const;
+  float dot_product(std::vector<float> x, std::vector<float> y) const;
+  float relu(float x) const;
+  float elu(float x) const;
+  float sigmoid(float x) const;
+
+  unsigned n_layer;
+  unsigned n_input;
+  std::vector<float> scale_lamb;
+  std::vector<float> scale_mean;
+  std::vector<float> scale_stdv;
+  std::vector<unsigned> n_unit;
+  std::vector<kin25_weighter::ActivationType> activation_type;
+  std::vector<std::vector<std::vector<float>>> weight;
+  std::vector<std::vector<float>> bias;
+  std::vector<float> njet_k;
+};
+
+class kin26_weighter : public ZgBkgIsrWeighter{
+public:
+  /*!\brief Standard constrctor for initializing DNN
+   */
+  kin26_weighter();
+
+  enum class ActivationType{relu, elu, sigmoid};
+
+  /*!\brief evaluates DNN score at a point input
+   */
+  float evaluate(std::vector<float> input) const;
+
+  /*!\brief normalization factor for events with njet jets
+   */
+  float njet_factor(unsigned njet) const;
+
+private:
+  std::vector<float> scale(std::vector<float> input) const;
+  float dot_product(std::vector<float> x, std::vector<float> y) const;
+  float relu(float x) const;
+  float elu(float x) const;
+  float sigmoid(float x) const;
+
+  unsigned n_layer;
+  unsigned n_input;
+  std::vector<float> scale_lamb;
+  std::vector<float> scale_mean;
+  std::vector<float> scale_stdv;
+  std::vector<unsigned> n_unit;
+  std::vector<kin26_weighter::ActivationType> activation_type;
+  std::vector<std::vector<std::vector<float>>> weight;
+  std::vector<std::vector<float>> bias;
+  std::vector<float> njet_k;
+};
+
+
 
 #endif

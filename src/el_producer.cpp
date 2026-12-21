@@ -322,6 +322,7 @@ vector<int> ElectronProducer::WriteElectrons(nano_tree &nano, pico_tree &pico, v
       isSignal = IsSignal(nano, iel, isZgamma);
       id = idElectron_noIso(bitmap,3);
     }
+    pico.out_el_nanoidx().push_back(iel);
     pico.out_el_pt().push_back(scaleres_corr[iel]*pt);
     pico.out_el_pt_raw().push_back(pt);
     pico.out_el_energyErr().push_back(energy_err);
@@ -492,10 +493,12 @@ bool ElectronProducer::EcalDriven(int bitmap){
   //4 - GsfEleFull5x5SigmaIEtaIEtaWithSatCut
   //5 - GsfEleFull5x5E2x5OverE5x5WithSatCut
   //6 - GsfEleHadronicOverEMLinearCut
-  //7 - GsfEleDxyCut
-  //8 - GsfEleMissingHitsCut
-  //9 - GsfEleEcalDrivenCut
-  bool ecaldriven = bitmap >> 9;
+  //7 - GsfEleTrkPtIsoCut
+  //8 - GsfEleEmHadD1IsoRhoCut
+  //9 - GsfEleDxyCut
+  //10 - GsfEleMissingHitsCut
+  //11 - GsfEleEcalDrivenCut
+  bool ecaldriven = bitmap >> 11;
   return ecaldriven;
 }
 //Branches change in run3

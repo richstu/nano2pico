@@ -135,7 +135,6 @@ vector<int> MuonProducer::WriteMuons(nano_tree &nano, pico_tree &pico, vector<in
         continue;
       }
       
-      muon_err_corr.push_back(nano.Muon_ptErr()[imu]);
       float scale_sf = rc.kScaleDT(charge,pt,eta,phi);
       if (isData) {
         muon_pt_corr.push_back(pt*scale_sf);
@@ -251,6 +250,7 @@ vector<int> MuonProducer::WriteMuons(nano_tree &nano, pico_tree &pico, vector<in
       if (fabs(eta) > MuonEtaCut) continue;
       isSignal = IsSignal(nano, imu, isZgamma, pt);
     }
+    pico.out_mu_nanoidx().push_back(imu);
     if(!run3) pico.out_mu_pt_raw().push_back(nano.Muon_pt()[imu]);
     else pico.out_mu_pt_raw().push_back(nano.Muon_bsConstrainedPt()[imu]);
     pico.out_mu_pt().push_back(pt);

@@ -401,11 +401,13 @@ void JetMetProducer::PropagateJERC(nano_tree &nano, pico_tree &pico,
         float sigmajer = map_jermc_->evaluate({jet_type_eta[ijet],
                                                jet_l1l2l3_pt,rho});
         float sjer_nom = 1.0f;
+        float sjer_unc = 0.0f;
         float sjer_up = 1.0f;
         float sjer_dn = 1.0f;
         sjer_nom = map_jersf_->evaluate({jet_type_eta[ijet],jet_l1l2l3_pt});
-        sjer_up += map_jerunc_->evaluate({jet_type_eta[ijet],jet_l1l2l3_pt});
-        sjer_dn -= map_jerunc_->evaluate({jet_type_eta[ijet],jet_l1l2l3_pt});
+        sjer_unc = map_jerunc_->evaluate({jet_type_eta[ijet],jet_l1l2l3_pt});
+        sjer_up  = sjer_nom + sjer_unc;
+        sjer_dn  = sjer_nom - sjer_unc;
 
         bool found_genjet = false;
         float mindr = 999.0f;
@@ -643,6 +645,7 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
   pico.out_njet() = 0; pico.out_ht() = 0; pico.out_ht5() = 0; 
   pico.out_nbl() = 0; pico.out_nbm() = 0; pico.out_nbt() = 0; 
   pico.out_nbdfl() = 0; pico.out_nbdfm() = 0; pico.out_nbdft() = 0;
+  pico.out_nbpnl() = 0; pico.out_nbpnm() = 0; pico.out_nbpnt() = 0;
   pico.out_nbuptl() = 0; pico.out_nbuptm() = 0; pico.out_nbuptt() = 0; 
   pico.out_ngenjet() = 0;
   pico.out_ismapvetoevt() = false;
@@ -866,14 +869,23 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
     //sys_jetvar convention: [0] JER up, [1] JER down, [2] JEC up, [3] JEC down
     //for now, only save sys_ variables
     //old code for preUL Nanos; see GetJetUncertainties for newer Nano versions
+    vector<float> btag_scores_years = nano.Jet_btagDeepFlavB();
+    vector<float> btag_wpts_years = btag_df_wpts;
+    if(year == 2022 || year == 2023){
+      btag_scores_years = nano.Jet_btagPNetB();
+      btag_wpts_years = btag_wpts;
+    }else if (year == 2024 || year == 2025 || year == 2026){
+      btag_scores_years = nano.Jet_btagUParTAK4B();
+      btag_wpts_years = btag_upt_wpts;
+    }
     if (isSignal && (nanoaod_version+0.01)<9) {
       if (nano.Jet_pt_jerUp()[ijet] > min_jet_pt) {
         if (isgood_nopt) {
           pico.out_sys_njet()[0]++;
           pico.out_sys_ht()[0] += nano.Jet_pt_jerUp()[ijet];
-          if (nano.Jet_btagDeepB()[ijet] > btag_wpts[0]) pico.out_sys_nbl()[0]++; 
-          if (nano.Jet_btagDeepB()[ijet] > btag_wpts[1]) pico.out_sys_nbm()[0]++; 
-          if (nano.Jet_btagDeepB()[ijet] > btag_wpts[2]) pico.out_sys_nbt()[0]++;
+          if (btag_scores_years[ijet] > btag_wpts_years[0]) pico.out_sys_nbl()[0]++; 
+          if (btag_scores_years[ijet] > btag_wpts_years[1]) pico.out_sys_nbm()[0]++; 
+          if (btag_scores_years[ijet] > btag_wpts_years[2]) pico.out_sys_nbt()[0]++;
           sys_higvars[0].jet_deepcsv.push_back(nano.Jet_btagDeepB()[ijet]);
           TLorentzVector lv;
           lv.SetPtEtaPhiM(nano.Jet_pt_jerUp()[ijet], nano.Jet_eta()[ijet],
@@ -887,9 +899,9 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
         if (isgood_nopt) {
           pico.out_sys_njet()[1]++;
           pico.out_sys_ht()[1] += nano.Jet_pt_jerDown()[ijet];
-          if (nano.Jet_btagDeepB()[ijet] > btag_wpts[0]) pico.out_sys_nbl()[1]++; 
-          if (nano.Jet_btagDeepB()[ijet] > btag_wpts[1]) pico.out_sys_nbm()[1]++; 
-          if (nano.Jet_btagDeepB()[ijet] > btag_wpts[2]) pico.out_sys_nbt()[1]++;
+          if (btag_scores_years[ijet] > btag_wpts_years[0]) pico.out_sys_nbl()[1]++; 
+          if (btag_scores_years[ijet] > btag_wpts_years[1]) pico.out_sys_nbm()[1]++; 
+          if (btag_scores_years[ijet] > btag_wpts_years[2]) pico.out_sys_nbt()[1]++;
           sys_higvars[1].jet_deepcsv.push_back(nano.Jet_btagDeepB()[ijet]);
           TLorentzVector lv;
           lv.SetPtEtaPhiM(nano.Jet_pt_jerDown()[ijet], nano.Jet_eta()[ijet],
@@ -903,9 +915,9 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
         if (isgood_nopt) {
           pico.out_sys_njet()[2]++;
           pico.out_sys_ht()[2] += nano.Jet_pt_jesTotalUp()[ijet];
-          if (nano.Jet_btagDeepB()[ijet] > btag_wpts[0]) pico.out_sys_nbl()[2]++; 
-          if (nano.Jet_btagDeepB()[ijet] > btag_wpts[1]) pico.out_sys_nbm()[2]++; 
-          if (nano.Jet_btagDeepB()[ijet] > btag_wpts[2]) pico.out_sys_nbt()[2]++;
+          if (btag_scores_years[ijet] > btag_wpts_years[0]) pico.out_sys_nbl()[2]++; 
+          if (btag_scores_years[ijet] > btag_wpts_years[1]) pico.out_sys_nbm()[2]++; 
+          if (btag_scores_years[ijet] > btag_wpts_years[2]) pico.out_sys_nbt()[2]++;
           sys_higvars[2].jet_deepcsv.push_back(nano.Jet_btagDeepB()[ijet]);
           TLorentzVector lv;
           lv.SetPtEtaPhiM(nano.Jet_pt_jesTotalUp()[ijet], nano.Jet_eta()[ijet],
@@ -919,9 +931,9 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
         if (isgood_nopt) {
           pico.out_sys_njet()[3]++;
           pico.out_sys_ht()[3] += nano.Jet_pt_jesTotalDown()[ijet];
-          if (nano.Jet_btagDeepB()[ijet] > btag_wpts[0]) pico.out_sys_nbl()[3]++; 
-          if (nano.Jet_btagDeepB()[ijet] > btag_wpts[1]) pico.out_sys_nbm()[3]++; 
-          if (nano.Jet_btagDeepB()[ijet] > btag_wpts[2]) pico.out_sys_nbt()[3]++;
+          if (btag_scores_years[ijet] > btag_wpts_years[0]) pico.out_sys_nbl()[3]++; 
+          if (btag_scores_years[ijet] > btag_wpts_years[1]) pico.out_sys_nbm()[3]++; 
+          if (btag_scores_years[ijet] > btag_wpts_years[2]) pico.out_sys_nbt()[3]++;
           sys_higvars[3].jet_deepcsv.push_back(nano.Jet_btagDeepB()[ijet]);
           TLorentzVector lv;
           lv.SetPtEtaPhiM(nano.Jet_pt_jesTotalDown()[ijet], nano.Jet_eta()[ijet],
@@ -954,38 +966,38 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
     if (!isData && (nanoaod_version+0.01)>9 && isgood_nopt) {
       if ((Jet_pt[ijet]*jer_up_factor[ijet]) > min_jet_pt) {
         pico.out_sys_njet()[0]++;
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[0]) 
+        if (btag_scores_years[ijet] > btag_wpts_years[0]) 
           pico.out_sys_nbl()[0]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[1]) 
+        if (btag_scores_years[ijet] > btag_wpts_years[1]) 
           pico.out_sys_nbm()[0]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[2]) 
+        if (btag_scores_years[ijet] > btag_wpts_years[2]) 
           pico.out_sys_nbt()[0]++; 
       }
       if ((Jet_pt[ijet]*jer_dn_factor[ijet]) > min_jet_pt) {
         pico.out_sys_njet()[1]++;
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[0]) 
+        if (btag_scores_years[ijet] > btag_wpts_years[0]) 
           pico.out_sys_nbl()[1]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[1]) 
+        if (btag_scores_years[ijet] > btag_wpts_years[1]) 
           pico.out_sys_nbm()[1]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[2]) 
+        if (btag_scores_years[ijet] > btag_wpts_years[2]) 
           pico.out_sys_nbt()[1]++; 
       }
       if ((Jet_pt[ijet]*jes_up_factor[ijet]) > min_jet_pt) {
         pico.out_sys_njet()[2]++;
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[0]) 
+        if (btag_scores_years[ijet] > btag_wpts_years[0]) 
           pico.out_sys_nbl()[2]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[1]) 
+        if (btag_scores_years[ijet] > btag_wpts_years[1]) 
           pico.out_sys_nbm()[2]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[2]) 
+        if (btag_scores_years[ijet] > btag_wpts_years[2]) 
           pico.out_sys_nbt()[2]++; 
       }
       if ((Jet_pt[ijet]*jes_dn_factor[ijet]) > min_jet_pt) {
         pico.out_sys_njet()[3]++;
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[0]) 
+        if (btag_scores_years[ijet] > btag_wpts_years[0]) 
           pico.out_sys_nbl()[3]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[1]) 
+        if (btag_scores_years[ijet] > btag_wpts_years[1]) 
           pico.out_sys_nbm()[3]++; 
-        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[2]) 
+        if (btag_scores_years[ijet] > btag_wpts_years[2]) 
           pico.out_sys_nbt()[3]++; 
       }
     }
@@ -1131,17 +1143,28 @@ vector<int> JetMetProducer::WriteJetMet(nano_tree &nano, pico_tree &pico,
       pico.out_njet()++;
       pico.out_ht() += Jet_pt[ijet];
       if ((nanoaod_version+0.01) < 12){
-        if (nano.Jet_btagDeepB()[ijet] > btag_wpts[0]) pico.out_nbl()++; 
-        if (nano.Jet_btagDeepB()[ijet] > btag_wpts[1]) pico.out_nbm()++; 
-        if (nano.Jet_btagDeepB()[ijet] > btag_wpts[2]) pico.out_nbt()++;
-      } else {
+      //nbl,m,t use the btaggers chosen for each year.
+        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[0]) pico.out_nbl()++; 
+        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[1]) pico.out_nbm()++; 
+        if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[2]) pico.out_nbt()++;
+      } else if ((nanoaod_version+0.01) < 15){
         if (nano.Jet_btagPNetB()[ijet] > btag_wpts[0]) pico.out_nbl()++;
         if (nano.Jet_btagPNetB()[ijet] > btag_wpts[1]) pico.out_nbm()++;
         if (nano.Jet_btagPNetB()[ijet] > btag_wpts[2]) pico.out_nbt()++;
+      } else {
+        if (nano.Jet_btagUParTAK4B()[ijet] > btag_upt_wpts[0]) pico.out_nbl()++;
+        if (nano.Jet_btagUParTAK4B()[ijet] > btag_upt_wpts[1]) pico.out_nbm()++;
+        if (nano.Jet_btagUParTAK4B()[ijet] > btag_upt_wpts[2]) pico.out_nbt()++;
       }
+      //individual tagger values are stored for comparisons
       if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[0]) pico.out_nbdfl()++; 
       if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[1]) pico.out_nbdfm()++; 
       if (nano.Jet_btagDeepFlavB()[ijet] > btag_df_wpts[2]) pico.out_nbdft()++;
+      if ((nanoaod_version+0.1)>=12 && (nanoaod_version+0.01)<15){
+        if (nano.Jet_btagPNetB()[ijet] > btag_wpts[0]) pico.out_nbpnl()++;
+        if (nano.Jet_btagPNetB()[ijet] > btag_wpts[1]) pico.out_nbpnm()++;
+        if (nano.Jet_btagPNetB()[ijet] > btag_wpts[2]) pico.out_nbpnt()++;
+      }
       if ((nanoaod_version+0.01)>15){
         if (nano.Jet_btagUParTAK4B()[ijet] > btag_upt_wpts[0]) pico.out_nbuptl()++;
         if (nano.Jet_btagUParTAK4B()[ijet] > btag_upt_wpts[1]) pico.out_nbuptm()++;

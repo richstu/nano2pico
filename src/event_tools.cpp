@@ -79,7 +79,7 @@ EventTools::EventTools(const string &name_, int year_, bool isData_, float nanoa
   if(Contains(name, "WJetsToLNu") || Contains(name,"WGToLNuG_01J"))
     isWJ = true;
 
-  if(Contains(name,"EWKZ2Jets") || Contains(name, "ZGamma2JToGamma2L2J_EWK"))
+  if(Contains(name,"EWKZ2Jets") || Contains(name, "ZGamma2JToGamma2L2J_EWK") || Contains(name, "EWK-ZG2JtoG2L2J"))
     isEWKZ = true;
 
   if(Contains(name, "WW") && !Contains(name,"WWW") && !Contains(name,"WWZ") && !Contains(name,"HToWW") && !Contains(name,"TChiHH"))
@@ -102,7 +102,7 @@ EventTools::EventTools(const string &name_, int year_, bool isData_, float nanoa
   if(Contains(name,"DYGto2LG-1Jets_Bin-MLL-50")){ has_photon_in_sample = true;  overlap_removal_key = "DY";}
 
   //TTbar samples
-  if(Contains(name,"TTTo2L2Nu") || Contains(name,"TTtoLNu2Q") || Contains(name,"TTJets") || Contains(name,"TTTo2L2Nu")){has_photon_in_sample = false; overlap_removal_key = "TT";}
+  if(Contains(name,"TTTo2L2Nu") || Contains(name,"TTtoLNu2Q") || Contains(name,"TTJets") || Contains(name,"TTTo2L2Nu") || Contains(name,"TTto2L2Nu")){has_photon_in_sample = false; overlap_removal_key = "TT";}
   if(Contains(name,"TTGJets") || Contains(name,"TTG-1Jets")){       has_photon_in_sample = true; overlap_removal_key = "TT";}
 
   //WJets -- Dont currently have samples for Run 3 so dont apply overlap removal?
@@ -128,8 +128,8 @@ EventTools::EventTools(const string &name_, int year_, bool isData_, float nanoa
   if(Contains(name, "ZZG")){has_photon_in_sample=true; overlap_removal_key = "ZZ";}
 
   //EWK ZG
-  if(Contains(name,"EWKZ2Jets") || Contains(name,"VBFto2L_MLL-50_TuneCP5")){has_photon_in_sample=false; overlap_removal_key = "EWKZ";}
-  if(Contains(name, "ZGamma2JToGamma2L2J_EWK") || Contains(name,"ZG2JtoG2L2J_EWK")){has_photon_in_sample=true; overlap_removal_key = "EWKZ";}
+  if(Contains(name,"EWKZ2Jets") || Contains(name,"VBFto2L_MLL-50_TuneCP5") || Contains(name, "VBFto2L_Bin-MLL-50_TuneCP5")){has_photon_in_sample=false; overlap_removal_key = "EWKZ";}
+  if(Contains(name, "ZGamma2JToGamma2L2J_EWK") || Contains(name,"ZG2JtoG2L2J_EWK") || Contains(name,"EWK-ZG2JtoG2L2J")){has_photon_in_sample=true; overlap_removal_key = "EWKZ";}
 
   //Use the map to set the proper values for overlap removal
   //Will still use some values for overlap removal in case this is incorrect, but will set use_event via the bypass_overlap_removal flag
@@ -455,6 +455,10 @@ void EventTools::WriteDataQualityFilters(nano_tree& nano, pico_tree& pico, vecto
   pico.out_pass_cschalo_tight() = nano.Flag_globalSuperTightHalo2016Filter();
   pico.out_pass_hbhe() = nano.Flag_HBHENoiseFilter();
   pico.out_pass_hbheiso() = nano.Flag_HBHENoiseIsoFilter();
+  if (year >= 2022){ //not required for Run 3
+    pico.out_pass_hbhe() = true;
+    pico.out_pass_hbheiso() = true;
+  }
   pico.out_pass_ecaldeadcell() = nano.Flag_EcalDeadCellTriggerPrimitiveFilter();
   pico.out_pass_badpfmu() = nano.Flag_BadPFMuonFilter();
   if (nanoaod_version+0.01 > 9) {
@@ -467,7 +471,7 @@ void EventTools::WriteDataQualityFilters(nano_tree& nano, pico_tree& pico, vecto
   } else {
     if (nanoaod_version+0.01 < 9) {
       pico.out_pass_badcalib() = nano.Flag_ecalBadCalibFilterV2();
-    } else if(year>=2022){
+    } else if(year>=2022 && year< 2024){
       bool ecal_pass = true;
       if(isData && nano.PuppiMET_pt()>100.f && (nano.run()>=362433 && nano.run()<=367144)){
         for(int ijet(0); ijet < nano.nJet(); ijet++) {

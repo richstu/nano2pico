@@ -318,6 +318,7 @@ int main(int argc, char *argv[]){
     else
       mc_metadata = GetMCMetadataFromJson(in_dir, in_file, norm_file);
   }
+
   const string ctr = "central";
   const vector<string> updn = {"up","down"};
   PrefireWeighter prefire_weighter(year, true);
@@ -329,6 +330,8 @@ int main(int argc, char *argv[]){
   vector<float> wpts;
   if(year==2024 || year==2025 || year==2026){
     wpts = btag_upt_wpts[year_string];
+  } else if (year==2022 || year == 2023){
+    wpts = btag_wpts[year_string];
   } else{
     wpts = btag_df_wpts[year_string];
   }
@@ -339,7 +342,7 @@ int main(int argc, char *argv[]){
   // Other tools
   EventTools event_tools(in_path, year, isData, nanoaod_version);
   int event_type = event_tools.GetEventType();
-  bool isDY = ((event_type / 100 == 62) || (event_type / 100 == 63)) && isZgamma;
+  bool isDY = ((event_type / 100 == 62) || (event_type / 100 == 63) || (event_type / 100 == 64)) && isZgamma;
   ISRTools isr_tools(in_path, year, nanoaod_version, isData);
 
   double cross_section(1.0); // fb
@@ -362,6 +365,19 @@ int main(int argc, char *argv[]){
     double event_fraction = (static_cast<double>(nent_test)
                              /static_cast<double>(nano.GetEntries()));
     mc_metadata.gen_event_sumw *= event_fraction;
+  }
+
+ bool murf_sums_ok = false;
+  if (!isData && isSignal) {
+    murf_sums_ok = true;
+    for (double s : mc_metadata.lhe_scale_sumw)
+      if (!(std::isfinite(s) && s > 0.0)) murf_sums_ok = false;
+    if (!murf_sums_ok)
+      cout << "WARNING: missing/zero LHEScaleSumw for this sample; sys_murf set to 1" << endl;
+      // LHEScaleSumw[4] is the average of the nominal (muR=muF=1) weight, so it should be ~1
+    else if (fabs(mc_metadata.lhe_scale_sumw[4] - 1.0) > 0.05)
+      cout << "WARNING: LHEScaleSumw[4] = " << mc_metadata.lhe_scale_sumw[4]
+           << " (expected ~1); sys_murf for this sample may be unreliable" << endl;
   }
 
   pico_tree pico("", out_path);
@@ -544,6 +560,9 @@ int main(int argc, char *argv[]){
       pico.out_w_fs_lep() = 1.;
       pico.out_w_pu() = 1.;
       pico.out_w_photon() = 1.;
+      pico.out_w_phshape() = 1.;
+      pico.out_w_fakephoton() = 1.;
+      pico.out_w_fakeshape() = 1.;
       pico.out_w_trig() = 1.;
       pico.out_w_isr() = 1.;
       pico.out_w_nnlo()   = 1.;
@@ -561,6 +580,7 @@ int main(int argc, char *argv[]){
       // TODO check if photon shape weights are okay without normalization
       event_weighter.PhotonShapeSF(pico);
       event_weighter.FakePhotonSF(pico);
+      event_weighter.FakePhotonShapeSF(pico);
       // TODO check if ISR weights are okay without normalization
       event_weighter.ZISRSF(pico);
       // TODO check if NNLO weights are okay without normalization
@@ -584,6 +604,7 @@ int main(int argc, char *argv[]){
       pico.out_w_photon() = 1.;
       pico.out_w_phshape() = 1.;
       pico.out_w_fakephoton() = 1.;
+      pico.out_w_fakeshape() = 1.;
       //piece of histotical machinery for madgraph tt and gluino samples
       //probably should be deprecated
       isr_tools.WriteISRWeights(pico);
@@ -595,13 +616,14 @@ int main(int argc, char *argv[]){
       pico.out_w_lumi() = cross_section*nano.genWeight()*sf_splitfactor
                           /mc_metadata.gen_event_sumw;
       if (isSignal) {
-        pico.out_sys_murf().resize(MURF_VARIATIONS,1.); 
-        for (int imurf = 0; imurf < MURF_VARIATIONS; imurf++) {
-          
-          pico.out_sys_murf()[imurf] = (mc_metadata.lhe_scale_sumw[imurf] != 0.0) ? (nano.LHEScaleWeight()[imurf]
-              /mc_metadata.lhe_scale_sumw[imurf]) : 1.0;
+        pico.out_sys_murf().assign(MURF_VARIATIONS, 1.f);
+        const vector<float> &lhe_scale = nano.LHEScaleWeight();
+        if (murf_sums_ok && lhe_scale.size() == static_cast<size_t>(MURF_VARIATIONS)) {
+          for (int imurf = 0; imurf < MURF_VARIATIONS; imurf++)
+            pico.out_sys_murf()[imurf] = lhe_scale[imurf] / mc_metadata.lhe_scale_sumw[imurf];
         }
       }
+
       // PDF weights negligible in HtoZgamma and large disk usage
       // if used, one should normalize by LHEPdfSumw analogously to murf
       //pico.out_sys_pdf() = nano.LHEPdfWeight();
@@ -619,7 +641,7 @@ int main(int argc, char *argv[]){
                             pico.out_w_photon()  * pico.out_w_isr() * 
                             pico.out_w_pu() * pico.out_w_trig() * 
                             pico.out_w_phshape() * pico.out_w_prefire() * 
-                            pico.out_w_fakephoton() * pico.out_w_nnlo();
+                            pico.out_w_fakephoton() * pico.out_w_fakeshape() * pico.out_w_nnlo();
       } else{
         pico.out_weight() = 1.0;
       }
@@ -646,12 +668,21 @@ int main(int argc, char *argv[]){
 
     bool keep_event = true;
 
-    if (skim_rule=="ll" && pico.out_nll()<1) {
+    bool has_sys_ll = false;
+    bool has_sys_ph = false;
+    has_sys_ll = std::any_of(pico.out_ll_lepid().begin(), pico.out_ll_lepid().end(), [] (int x) {return x>=1;});
+    has_sys_ph = (std::any_of(pico.out_sys_photon_sig_resup().begin(),pico.out_sys_photon_sig_resup().end(), [] (int x) {return x==1;}) ||
+                  std::any_of(pico.out_sys_photon_sig_resdn().begin(),pico.out_sys_photon_sig_resdn().end(), [] (int x) {return x==1;}) ||
+                  std::any_of(pico.out_sys_photon_sig_scaleup().begin(),pico.out_sys_photon_sig_scaleup().end(), [] (int x) {return x==1;}) ||
+                  std::any_of(pico.out_sys_photon_sig_scaledn().begin(),pico.out_sys_photon_sig_scaledn().end(), [] (int x) {return x==1;}));
+    if (skim_rule=="ll" && pico.out_nll()<1 && has_sys_ll == false) {
       keep_event = false;
     }
-    else if (skim_rule=="llg" && (pico.out_nll()<1 || pico.out_nphoton()<1)) {
+    else if (skim_rule=="llg" && ( (pico.out_nll()<1 && has_sys_ll == false) 
+                                  || (pico.out_nphoton()<1 && has_sys_ph == false))) {
       keep_event = false;
     }
+
     if (keep_event) {
       pico.Fill();
       skim_pass_events++;
@@ -659,6 +690,8 @@ int main(int argc, char *argv[]){
     else {
       pico.Clear();
     }
+    //cout<<"after fill"<<endl;
+
 
   } // loop over events
 

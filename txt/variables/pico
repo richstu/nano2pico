@@ -155,6 +155,10 @@ int nbdfl
 int nbdfm
 int nbdft
 
+int nbpnl
+int nbpnm
+int nbpnt
+
 int nbuptl
 int nbuptm
 int nbuptt
@@ -281,6 +285,7 @@ vector<bool>  mu_sig
 vector<int>   mu_charge
 vector<int>   mu_pflavor
 vector<int>   mu_fsrphotonid
+vector<int>   mu_nanoidx
 vector<float> mu_pt_raw
 
 int nel
@@ -312,6 +317,7 @@ vector<int>   el_charge
 vector<int>   el_pflavor
 vector<bool>  el_ecal
 vector<int>   el_fsrphotonidx
+vector<int>   el_nanoidx
 
 ##################   Di-Leptons   ################
 int nll
@@ -488,6 +494,7 @@ float w_pu
 float w_prefire
 float w_trig
 float w_fakephoton
+float w_fakeshape
 float w_nnlo
 
 ################  Triggers copy straight from Nano, same names   ##################

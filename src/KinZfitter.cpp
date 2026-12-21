@@ -14,7 +14,7 @@
 
 KinZfitter::KinZfitter() {
 
-  params_json_ = "./txt/constrained_fit_input/kin_refit_params2.json";
+  params_json_ = "./txt/constrained_fit_input/kin_refit_params2_pelai_v6.json";
   //params_json_ = "./txt/constrained_fit_input/kin_refit_params2_pelai_v3.json";
   cs_params_ = correction::CorrectionSet::from_file(params_json_);
   map_params_ = cs_params_->at("params");
@@ -396,13 +396,22 @@ void KinZfitter::Setup(std::map<unsigned int, TLorentzVector> selectedLeptons, s
   pTerrsZ1REFIT_.clear();
   pTerrsZ1phREFIT_.clear();
 
+  status_ = -5;
+  covmat_status_ = -5;
+  minnll_ = -5;
+
   //gErrorIgnoreLevel = kWarning;
   //RooMsgService::instance().setStreamStatus(1,false);
   initZs(selectedLeptons, selectedFsrPhotons, errorLeptons);
   lepid_ = lepid;
   year_ = year;
-  year_ = year_.substr(0,4);
-  if(year_=="2025" || year_=="2026") year_="2024";
+  if(year_=="2016APV") year_ = "2016preVFP";
+  if(year_=="2016")    year_ = "2016postVFP";
+  if(year_=="2022")    year_ = "2022preEE";
+  if(year_=="2022EE")  year_ = "2022postEE";
+  if(year_=="2023")    year_ = "2023preBPix";
+  if(year_=="2023BPix")year_ = "2023postBPix";
+
   alt1_ = alt1;
   alt2_ = alt2;
   if(debug_){ cout << "Setup complete" << endl;} 

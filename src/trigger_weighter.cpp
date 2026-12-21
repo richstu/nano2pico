@@ -146,6 +146,15 @@ TriggerWeighter::TriggerWeighter(string year, bool isSignal) {
     in_file_muup = "hzg_mutrig17_2025_efficiencies";
     in_file_musi = "hzg_mutrig24_2025_efficiencies";
   }
+  else if (year=="2026"){
+    in_file_path = "data/zgamma/2026/";
+    in_file_ello = "hzg_dielleg12trigger_2026_efficiencies";
+    in_file_elup = "hzg_dielleg23trigger_2026_efficiencies";
+    in_file_elsi = "hzg_sielleg30trigger_2026_efficiencies";
+    in_file_mulo = "hzg_mutrig8_2026_efficiencies";
+    in_file_muup = "hzg_mutrig17_2026_efficiencies";
+    in_file_musi = "hzg_mutrig24_2026_efficiencies";
+  }
   else { //2025
     cout << "WARNING: No trigger weights, defaulting to 2025" << endl;
     in_file_path = "data/zgamma/2025/";

@@ -85,7 +85,6 @@ void DileptonProducer::WriteDileptons(pico_tree &pico, bool is_signal) {
           pico.out_nll() = 1;
         }
 
-
         TLorentzVector mu1, mu2, dimu;
         mu1.SetPtEtaPhiM(mu1_pt, pico.out_mu_eta()[imu1],
                          pico.out_mu_phi()[imu1], 0.10566);
